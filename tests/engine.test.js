@@ -262,3 +262,9 @@ test("give count omission across Java grammar versions and Bedrock numeric suffi
   assert.equal(F.countSuffix(1), "");
   assert.equal(F.countSuffix(2), " 2");
 });
+
+test("vanilla Java chat-input thresholds are versioned; Bedrock is advisory", () => {
+  for (const v of ["1.8", "1.8.9", "1.9.4", "1.10.2"]) assert.equal(F.chatInputLimit("java", v), 100);
+  for (const v of ["1.11", "1.12.2", "1.20.1", "1.20.5", "1.21.5", "26.4"]) assert.equal(F.chatInputLimit("java", v), 256);
+  assert.equal(F.chatInputLimit("bedrock", "26.70"), null);
+});

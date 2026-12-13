@@ -238,6 +238,19 @@ try {
     await click("confirmVersion");
     assert.match(await preview(), regex, version);
   }
+  await click("clearAll");
+  await set("name", "x".repeat(100));
+  for (const [version, warn] of [["1.10.2", true], ["1.11", false]]) {
+    await select("version", version);
+    await click("confirmVersion");
+    const shortLegacy = await preview();
+    assert.ok(shortLegacy.length > 100 && shortLegacy.length < 256);
+    const messages = await js(el("outputMetrics") + ".textContent");
+    assert.equal(messages.includes("limit of 100"), warn);
+    assert.doesNotMatch(messages, /or function/);
+  }
+  await set("name", "");
+  await select("version", "1.21.5");
   await select("gearPreset", "survival");
   const kit = await preview();
   assert.equal(kit.split("\n").length, 4);
@@ -334,6 +347,10 @@ try {
   for (const mode of ["block", "function"]) {
     await select("buffOutputMode", mode);
     assert.equal(await effect(), buffBare);
+    assert.match(await js(el("buffOutputMetrics") + ".textContent"), /@s/);
+    await set("buffTarget", "@p");
+    assert.doesNotMatch(await js(el("buffOutputMetrics") + ".textContent"), /@s/);
+    await set("buffTarget", "@s");
     await copy("buffCopy", buffBare);
     await download(".txt", "buffTxt", buffBare);
   }
