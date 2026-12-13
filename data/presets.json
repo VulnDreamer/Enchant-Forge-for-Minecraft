@@ -1,0 +1,19 @@
+{
+  "gear": {
+    "creator": {"kind":"armor_set","mode":"applicable","level":"cap","conflicts":false},
+    "extreme": {"kind":"sword","mode":"all","level":"cap","conflicts":true},
+    "survival": {"kind":"armor_set","mode":"applicable","level":"normal","conflicts":false},
+    "pvp": {"kind":"sword","mode":"applicable","level":"normal","conflicts":false},
+    "mining": {"kind":"tool_set","mode":"applicable","level":"normal","conflicts":false},
+    "diving": {"kind":"helmet","mode":"custom","level":"normal","conflicts":false,"selected":["respiration","aqua_affinity","unbreaking","mending"]}
+  },
+  "effects": {
+    "god":["speed","haste","strength","jump_boost","regeneration","resistance","fire_resistance","water_breathing","night_vision","health_boost","absorption","saturation","slow_falling","luck","conduit_power","dolphins_grace"],
+    "survival":["regeneration","resistance","fire_resistance","night_vision"],
+    "pvp":["speed","strength","resistance"],
+    "mining":["haste","night_vision","fire_resistance"],
+    "diving":["water_breathing","conduit_power","night_vision","dolphins_grace"],
+    "parkour":["speed","jump_boost","slow_falling"],
+    "prank":["glowing","slowness","levitation","nausea"]
+  }
+}
