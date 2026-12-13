@@ -34,3 +34,9 @@ Follow-up priorities: verify representative commands in a real test world; add B
 - **Original v1.1 browser audit:** Tested on HTTP and file URLs, including copy and TXT byte equality, and the function-file transformation. The tested sample contained no hidden characters.
 - **Forge:** The compatibility document records the user's observations in their own integrated game world. No fresh run of the patched release in that Forge modpack is claimed.
 - **Patched browser harness:** Chromium passed version gating and persistence, all three output modes, TXT and function downloads, offline service worker, and standalone file loading. Its clipboard adapter test compares the actual text supplied at the clipboard API boundary. The DOM smoke suite also passed.
+
+## v1.2.2 cross-version audit
+
+- All **89 menu entries** completed a real Chromium generation sweep (76 Java and 13 Bedrock). See the detailed [compatibility matrix](compatibility.md#cross-version-audit-v122).
+- Java engine checks used the official parsers: 56 full commands across seven Java releases plus six legacy NBT-only samples on 1.8.9 and 1.12.2. No Java world or Bedrock client was loaded for these checks.
+- Independent version-aware regression: 13 Node tests and Chromium CI harness locally passed, including the 100/256 boundary and the command-block/function executor notice. Native Java and Bedrock browser clipboard equality was checked separately from Minecraft.
