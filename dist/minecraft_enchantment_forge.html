@@ -1,0 +1,4513 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Enchant Forge · White Dragon Lab</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#002FA7" />
+    <meta
+      name="description"
+      content="Offline Minecraft enchantment and status effect command generator by White Dragon Lab."
+    />
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDYiIGZpbGw9IiMwMDJGQTciLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0zNzEgMTE1bC0xOSA2OC0xNTAgMTUxLTI0LTI0IDE1MC0xNTEgNDMtNDR6TTE1NyAyOTBsNzEgNzFtLTQ3LTIzLTQwIDQwbTE3Ni0yMTMgNTQtNTAiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0xMzIgMTYzaDU2bS0yOC0yOHY1Nk0zMzQgMzM0aDM3bS0xOC41LTE4LjV2MzciLz4KPC9zdmc+Cg==" />
+        <style>
+:root {
+  --blue: #002fa7;
+  --bright: #567cff;
+  --bg: #090d19;
+  --panel: #101727;
+  --panel2: #151e33;
+  --line: #28344c;
+  --ink: #f6f8ff;
+  --muted: #9baac7;
+  --accent: #a6baff;
+  --warn: #ffd18b;
+  --good: #8be2bb;
+  --shadow: 0 14px 50px #0003;
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 80% -20%, #1239a6 0, transparent 50%), var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+select,
+input {
+  color: var(--ink);
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 3px;
+}
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+a {
+  color: var(--accent);
+}
+.wrap {
+  max-width: 1390px;
+  margin: auto;
+  padding: 0 30px;
+}
+.top {
+  border-bottom: 1px solid var(--line);
+  background: #090d19a8;
+  backdrop-filter: blur(15px);
+}
+.top .wrap {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+}
+.mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  border: 1px solid #5c80ff;
+  border-radius: 9px;
+  box-shadow: 0 0 28px #002fa780;
+}
+.mark svg {
+  width: 23px;
+  height: 23px;
+}
+.topright {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pill {
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 6px 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--good);
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel2);
+  padding: 10px 13px;
+  font-size: 13px;
+  font-weight: 650;
+  transition:
+    background 0.16s,
+    border 0.16s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--bright);
+  background: #24345d;
+}
+.btn.primary {
+  background: var(--blue);
+  border-color: #5076ff;
+  color: white;
+}
+.btn.primary:hover {
+  background: #1948d0;
+}
+.btn.small {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.btn.ghost {
+  background: transparent;
+}
+.hero {
+  padding: 36px 0 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.eyebrow {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 750;
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+.hero h1 span {
+  color: var(--accent);
+}
+.hero p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+}
+.hero-stat {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  min-width: 330px;
+}
+.stat {
+  padding: 15px 18px;
+}
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+.stat b {
+  display: block;
+  font:
+    700 24px/1.2 ui-monospace,
+    monospace;
+  letter-spacing: -0.06em;
+}
+.stat span {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 345px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cardhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 19px;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+.cardhead h2 {
+  font-size: 15px;
+  margin: 0;
+  font-weight: 750;
+}
+.index {
+  color: var(--accent);
+  font:
+    700 11px ui-monospace,
+    monospace;
+  margin-right: 8px;
+}
+.body {
+  padding: 18px 19px;
+}
+.field {
+  margin-bottom: 17px;
+}
+.field:last-child {
+  margin-bottom: 0;
+}
+.field label,
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.seg {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.seg button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+  border-radius: 6px;
+  padding: 9px 5px;
+  font-size: 12px;
+}
+.seg button.active {
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 2px 8px #0003;
+}
+.select,
+input[type="text"],
+input[type="number"],
+input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 11px;
+  outline: none;
+}
+.select:focus,
+input:focus {
+  border-color: var(--bright);
+}
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 7px 0 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sep {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px -19px;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+.switch input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--bg);
+  position: relative;
+  cursor: pointer;
+  flex: none;
+  margin: 0;
+}
+.switch input:before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--muted);
+  border-radius: 50%;
+  top: 2px;
+  left: 3px;
+  transition: transform 0.16s;
+}
+.switch input:checked {
+  background: var(--blue);
+  border-color: var(--bright);
+}
+.switch input:checked:before {
+  background: white;
+  transform: translateX(15px);
+}
+.right {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.banner {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bright);
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 12px 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 12px;
+}
+.banner.warn {
+  border-left-color: var(--warn);
+}
+.banner b {
+  color: var(--ink);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.toolbar input {
+  flex: 1;
+  min-width: 120px;
+}
+.ench-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 7px;
+  max-height: 370px;
+  overflow: auto;
+  padding: 1px 3px 3px 1px;
+  scrollbar-color: var(--line) transparent;
+}
+.ench {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 9px;
+  min-height: 55px;
+}
+.ench.on {
+  border-color: #435a9f;
+  background: #162443;
+}
+.ench.disabled {
+  opacity: 0.5;
+}
+.ench input[type="checkbox"] {
+  accent-color: var(--bright);
+  width: 15px;
+  height: 15px;
+  flex: none;
+  cursor: pointer;
+  margin: 0;
+}
+.ench .ename {
+  flex: 1;
+  min-width: 0;
+}
+.ench strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ench small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ench .lv {
+  font:
+    650 11px ui-monospace,
+    monospace;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ench input[type="number"] {
+  width: 51px;
+  padding: 5px 3px;
+  font:
+    600 11px ui-monospace,
+    monospace;
+  appearance: textfield;
+}
+.ench input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.outlist {
+  display: grid;
+  gap: 12px;
+}
+.out {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.outtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line);
+}
+.outtop strong {
+  font-size: 13px;
+}
+.outtop small {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-top: 4px;
+}
+.out pre {
+  margin: 0;
+  padding: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.7;
+  max-height: 260px;
+  overflow: auto;
+  font:
+    12px/1.7 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #c4d2ff;
+  user-select: all;
+}
+.outnote {
+  padding: 0 13px 12px;
+  color: var(--warn);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.empty {
+  padding: 25px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 24px 0 32px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.footer details {
+  max-width: 850px;
+}
+.footer summary {
+  cursor: pointer;
+}
+.footer p {
+  line-height: 1.7;
+}
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 13px 20px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  font-weight: 650;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: 0.2s;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hidden,
+[hidden] {
+  display: none !important;
+}
+.status {
+  font-size: 11px;
+  color: var(--muted);
+}
+.count {
+  color: var(--accent);
+  font:
+    650 12px ui-monospace,
+    monospace;
+}
+.warntext {
+  color: var(--warn);
+}
+body.light {
+  --bg: #eef2fa;
+  --panel: #fff;
+  --panel2: #f0f4ff;
+  --line: #d3dcec;
+  --ink: #14213d;
+  --muted: #596983;
+  --accent: #002fa7;
+  --bright: #345fe6;
+  --good: #178457;
+  --warn: #9a5500;
+  --shadow: 0 10px 35px #122d5b0d;
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse at 80% -20%, #c3d3ff, transparent 50%), var(--bg);
+}
+body.light .top {
+  background: #ffffffc9;
+}
+body.light .ench.on {
+  background: #e9efff;
+  border-color: #a4b7f4;
+}
+body.light .out pre {
+  color: #00236f;
+}
+body.light .btn:hover:not(:disabled) {
+  background: #dce6ff;
+}
+body.light .btn.primary:hover {
+  background: #1948d0;
+}
+body.light .switch input:checked:before {
+  background: #fff;
+}
+@media (max-width: 850px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  .hero {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 25px 0 20px;
+    gap: 16px;
+  }
+  .hero-stat {
+    min-width: 0;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+  .cardhead,
+  .body {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .sep {
+    margin-left: -15px;
+    margin-right: -15px;
+  }
+  .ench-grid {
+    max-height: 340px;
+  }
+  .topright .pill {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .wrap {
+    padding: 0 10px;
+  }
+  .ench-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ench {
+    padding: 8px 6px;
+    gap: 5px;
+  }
+  .ench small {
+    font-size: 9px;
+  }
+  .stat {
+    padding: 12px;
+  }
+  .stat b {
+    font-size: 20px;
+  }
+  .top .wrap {
+    height: 56px;
+  }
+  .brand {
+    font-size: 11px;
+  }
+  .cardhead {
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 9px 10px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+.forge-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 18px;
+  max-width: 560px;
+}
+.forge-tabs .btn {
+  flex: 1;
+  justify-content: flex-start;
+  padding: 13px 16px;
+}
+.forge-tabs .active {
+  background: var(--blue);
+  border-color: #5076ff;
+  color: white;
+}
+.buff-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.buff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 9px;
+}
+.buff-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.buff-row.chosen {
+  border-color: var(--bright);
+}
+.buff-row input[type="checkbox"] {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+}
+.buff-row input[type="number"] {
+  padding: 7px 5px;
+}
+.buff-row strong {
+  font-size: 13px;
+}
+.buff-row small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.buff-cat {
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 5px;
+}
+.buff-pos {
+  color: var(--good);
+}
+.buff-neg {
+  color: var(--warn);
+}
+.buff-neu {
+  color: var(--accent);
+}
+.buff-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.buff-command {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.buff-command code {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+}
+.buff-command button {
+  flex: none;
+}
+.buff-section-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+.buff-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.buff-action .btn {
+  flex: 1;
+}
+.buff-counter {
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .buff-grid {
+    grid-template-columns: 1fr;
+  }
+  .forge-tabs .btn {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .buff-command {
+    gap: 5px;
+  }
+  .buff-command code {
+    font-size: 11px;
+  }
+}
+
+</style>
+    <style>
+/* White Dragon Lab palette. Tints support contrast, not decoration. */
+:root {
+  --blue: #002fa7;
+  --bg: #0b0e16;
+  --panel: #111725;
+  --panel2: #182238;
+  --line: #303c55;
+  --ink: #fff;
+  --muted: #b6c2db;
+  --accent: #bbccff;
+  --shadow: none;
+}
+body {
+  background: var(--bg);
+  min-width: 0;
+}
+body.light {
+  --bg: #f5f7fc;
+  --panel: #fff;
+  --panel2: #edf1fb;
+  --line: #c9d3e8;
+  --ink: #11182a;
+  --muted: #43526d;
+  --accent: #002fa7;
+  background: var(--bg);
+}
+.top,
+.light .top {
+  background: var(--panel);
+  backdrop-filter: none;
+}
+.brand {
+  min-width: 0;
+}
+.mark {
+  box-shadow: none;
+}
+.hero h1 {
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+.eyebrow {
+  color: var(--accent);
+}
+.out pre,
+.buff-command code {
+  overflow: auto;
+  max-width: 100%;
+  white-space: pre;
+  tab-size: 2;
+}
+.out pre {
+  max-height: 15rem;
+}
+section,
+aside,
+article,
+.body,
+.right,
+.layout > * {
+  min-width: 0;
+}
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #6e92ff;
+  outline-offset: 3px;
+}
+.legal {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.pill {
+  white-space: nowrap;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  .top .wrap {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding-block: 9px;
+    gap: 8px;
+  }
+  .topright {
+    gap: 5px;
+  }
+  .topright .pill {
+    display: none;
+  }
+  .brand {
+    font-size: 0.72rem;
+    letter-spacing: 0.075em;
+    gap: 7px;
+  }
+  .hero {
+    padding-top: 1.45rem;
+  }
+  .forge-tabs {
+    display: flex;
+    gap: 5px;
+  }
+  .forge-tabs .btn {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    font-size: 12px;
+  }
+  .cardhead {
+    flex-wrap: wrap;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+input[type="color"] {
+  width: 100%;
+  height: 2.25rem;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel2);
+}
+
+</style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20 3 19 9 9 19l-4-4L15 4zM3 13l8 8M4 20l-2 2M16 3l5-1-1 5"
+              /></svg></span
+          ><span>ENCHANT FORGE</span>
+        </div>
+        <div class="topright">
+          <span class="pill"><span class="dot"></span>本地运行 · OFFLINE</span
+          ><button
+            class="btn small ghost"
+            id="language"
+            type="button"
+            data-no-i18n
+            aria-label="Switch language / 切换语言"
+          >
+            简体中文</button
+          ><button class="btn small ghost" id="theme" aria-label="切换主题">
+            ☼ 切换主题
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">WHITE DRAGON LAB / COMMAND WORKBENCH</div>
+          <h1>附魔指令工坊</h1>
+          <p>从全附魔神兵到个人状态效果。选择版本，配置指令，离线生成。</p>
+        </div>
+        <div class="hero-stat">
+          <div class="stat">
+            <b id="capStat">255</b><span>指令等级上限</span>
+          </div>
+          <div class="stat">
+            <b id="countStat">—</b><span>输出附魔 / 并集</span>
+          </div>
+          <div class="stat"><b id="itemStat">1</b><span>生成装备数</span></div>
+        </div>
+      </section>
+      <nav class="forge-tabs" aria-label="工坊模块">
+        <button class="btn active" id="tabEnchant" aria-pressed="true">
+          01 / 装备附魔</button
+        ><button class="btn" id="tabBuff" aria-pressed="false">
+          02 / 个人 Buff · 状态效果
+        </button>
+      </nav>
+      <div id="enchantView">
+        <div class="layout">
+          <aside class="card">
+            <div class="cardhead">
+              <h2><span class="index">01</span>装备与版本</h2>
+              <button class="btn small ghost" id="reset">重置</button>
+            </div>
+            <div class="body">
+              <div class="field">
+                <label>游戏版本</label>
+                <div class="seg" id="edition">
+                  <button type="button" data-value="java" class="active">
+                    Java 版</button
+                  ><button type="button" data-value="bedrock">基岩版</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="version">具体版本</label
+                ><select class="select" id="version"></select>
+                <p class="hint" id="syntaxHint"></p>
+              </div>
+              <div class="field">
+                <label for="kind">装备类型</label
+                ><select class="select" id="kind"></select>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="material">材质</label
+                  ><select class="select" id="material"></select>
+                </div>
+                <div class="field">
+                  <label for="amount">数量 / 每件</label
+                  ><input
+                    type="number"
+                    id="amount"
+                    min="1"
+                    max="64"
+                    value="1"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="target">目标玩家</label
+                ><input
+                  type="text"
+                  id="target"
+                  value="@p"
+                  placeholder="@p / @s / 玩家名"
+                />
+                <p class="hint">支持简单选择器与玩家名；基岩版默认 @s。</p>
+              </div>
+              <div class="field">
+                <label for="gearPreset">装备预设</label
+                ><select class="select" id="gearPreset"></select>
+              </div>
+              <label class="switch"
+                >实验性互斥组合<input type="checkbox" id="conflicts"
+              /></label>
+              <hr class="sep" />
+              <div class="field">
+                <label>附魔模式</label>
+                <div class="seg" id="mode">
+                  <button type="button" data-value="all" class="active">
+                    全附魔</button
+                  ><button type="button" data-value="applicable">
+                    适用附魔</button
+                  ><button type="button" data-value="custom">自定义</button>
+                </div>
+                <p class="hint" id="modeHint"></p>
+              </div>
+              <div class="field">
+                <label for="level">等级策略</label
+                ><select class="select" id="level">
+                  <option value="cap">当前版本极限</option>
+                  <option value="255">255 级</option>
+                  <option value="32767">32767 级</option>
+                  <option value="normal">原版最高等级</option>
+                  <option value="custom">自定义统一等级</option></select
+                ><input
+                  type="number"
+                  id="customLevel"
+                  value="100"
+                  min="1"
+                  max="255"
+                  class="hidden"
+                  style="margin-top: 8px"
+                />
+                <p class="hint" id="levelHint"></p>
+              </div>
+              <label class="switch"
+                >允许绑定诅咒<input type="checkbox" id="binding" /></label
+              ><label class="switch"
+                >允许消失诅咒<input type="checkbox" id="vanishing" /></label
+              ><label class="switch"
+                >无限耐久（Unbreakable）<input
+                  type="checkbox"
+                  id="unbreakable"
+                  checked
+              /></label>
+              <div class="field" style="margin-top: 16px">
+                <label for="name">自定义名称（可留空）</label
+                ><input
+                  type="text"
+                  id="name"
+                  maxlength="80"
+                  placeholder="例如：白龙 · 星谕裁决"
+                />
+                <p class="hint">可用 {item} 插入英文装备名。支持 Java 版。</p>
+              </div>
+              <label class="switch"
+                >启用自定义名称颜色<input type="checkbox" id="colored" checked
+              /></label>
+              <div class="field">
+                <label for="nameColor">名称颜色（Java 1.16+）</label
+                ><input id="nameColor" type="color" value="#002fa7" />
+              </div>
+            </div>
+          </aside>
+          <section class="right">
+            <div class="banner" id="notice" aria-live="polite"></div>
+            <section class="card">
+              <div class="cardhead">
+                <h2>
+                  <span class="index">02</span>附魔配置
+                  <span class="count" id="enchCount"></span>
+                </h2>
+                <span class="status" id="modeTag"></span>
+              </div>
+              <div class="body">
+                <div class="toolbar" style="margin-bottom: 12px">
+                  <input
+                    id="search"
+                    type="search"
+                    placeholder="搜索中文 / 英文 ID"
+                    aria-label="搜索附魔"
+                  /><select
+                    class="select"
+                    id="filter"
+                    style="width: auto; max-width: 145px"
+                    aria-label="筛选类别"
+                  >
+                    <option value="all">所有类别</option>
+                    <option value="weapon">武器</option>
+                    <option value="armor">防具</option>
+                    <option value="tool">工具</option>
+                    <option value="range">远程</option>
+                    <option value="general">通用</option>
+                    <option value="curse">诅咒</option></select
+                  ><button class="btn small" id="selectAll">全选</button
+                  ><button class="btn small ghost" id="clearAll">清空</button>
+                </div>
+                <div class="ench-grid" id="enchGrid"></div>
+                <p class="hint" id="enchHint"></p>
+              </div>
+            </section>
+            <section class="card">
+              <div class="cardhead">
+                <h2><span class="index">03</span>指令输出</h2>
+                <div class="toolbar">
+                  <button class="btn small ghost" id="saveTxt">TXT</button
+                  ><button class="btn small ghost" id="saveFunction">
+                    MCFUNCTION</button
+                  ><button class="btn primary" id="copyAll">复制全部</button>
+                </div>
+              </div>
+              <div class="body">
+                <div id="output" class="outlist" aria-live="polite"></div>
+                <p class="hint" id="outputHint"></p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+      <section id="buffView" hidden>
+        <div class="layout">
+          <aside class="card">
+            <div class="cardhead">
+              <h2><span class="index">01</span>状态效果配置</h2>
+              <button class="btn small ghost" id="buffReset">重置</button>
+            </div>
+            <div class="body">
+              <div class="field">
+                <label>游戏版本</label>
+                <div class="seg" id="buffEdition">
+                  <button data-value="java" class="active">Java 版</button
+                  ><button data-value="bedrock">基岩版</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="buffVersion">具体版本</label
+                ><select id="buffVersion" class="select"></select>
+                <p class="hint" id="buffSyntax"></p>
+              </div>
+              <div class="field">
+                <label for="buffTarget">目标玩家</label
+                ><input id="buffTarget" type="text" value="@s" />
+                <p class="hint">聊天栏 @s 是自己；命令方块使用 @p 或玩家名。</p>
+              </div>
+              <hr class="sep" />
+              <div class="field">
+                <label for="buffLevel">统一等级策略</label
+                ><select class="select" id="buffLevel">
+                  <option value="practical">实用等级（每项独立）</option>
+                  <option value="1">I / 1 级</option>
+                  <option value="5">V / 5 级</option>
+                  <option value="255">255 级（参数 254）</option>
+                  <option value="256">256 级（参数 255）</option>
+                  <option value="custom">自定义统一等级</option></select
+                ><input
+                  id="buffCustomLevel"
+                  type="number"
+                  min="1"
+                  max="256"
+                  value="10"
+                  style="margin-top: 8px"
+                  hidden
+                />
+                <p class="hint">
+                  游戏显示等级 = amplifier + 1。状态效果不能达到 32767 级。
+                </p>
+              </div>
+              <div class="field">
+                <label for="buffDuration">持续时间</label
+                ><select class="select" id="buffDuration">
+                  <option value="infinite">无限时长（支持时）</option>
+                  <option value="30">30 秒</option>
+                  <option value="600">10 分钟</option>
+                  <option value="3600">1 小时</option>
+                  <option value="86400">24 小时</option>
+                  <option value="1000000">100 万秒</option>
+                  <option value="custom">自定义秒数</option></select
+                ><input
+                  id="buffSeconds"
+                  type="number"
+                  min="1"
+                  max="1000000"
+                  value="120"
+                  style="margin-top: 8px"
+                  hidden
+                />
+                <p class="hint" id="buffDurationHint"></p>
+              </div>
+              <label class="switch"
+                >隐藏粒子<input type="checkbox" id="buffHide" checked
+              /></label>
+              <div class="field">
+                <label>指令操作</label>
+                <div class="seg" id="buffAction">
+                  <button data-value="give" class="active">给予</button
+                  ><button data-value="clear">清除所选</button
+                  ><button data-value="clearall">全部清除</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <section class="right">
+            <div class="banner" id="buffNotice" aria-live="polite"></div>
+            <section class="card">
+              <div class="cardhead">
+                <h2>
+                  <span class="index">02</span>状态效果库
+                  <span class="buff-counter" id="buffCount"></span>
+                </h2>
+                <span class="status">BUFF / DEBUFF</span>
+              </div>
+              <div class="body">
+                <div class="buff-presets">
+                  <button class="btn small primary" data-preset="god">
+                    实用神力</button
+                  ><button class="btn small" data-preset="positive">
+                    全部正面</button
+                  ><button class="btn small" data-preset="negative">
+                    全部负面</button
+                  ><button class="btn small" data-preset="neutral">
+                    全部中性</button
+                  ><button class="btn small" data-preset="all">全部效果</button
+                  ><button class="btn small ghost" data-preset="none">
+                    取消全选</button
+                  ><button class="btn small" data-preset="survival">
+                    生存辅助</button
+                  ><button class="btn small" data-preset="pvp">PVP 战斗</button
+                  ><button class="btn small" data-preset="mining">
+                    高效采矿</button
+                  ><button class="btn small" data-preset="diving">
+                    水下探索</button
+                  ><button class="btn small" data-preset="parkour">
+                    跑酷辅助</button
+                  ><button class="btn small" data-preset="prank">
+                    恶作剧模式</button
+                  ><button class="btn small" data-preset="clear">
+                    状态效果清除
+                  </button>
+                </div>
+                <div class="two">
+                  <input
+                    id="buffSearch"
+                    type="search"
+                    placeholder="搜索状态效果 / ID"
+                    aria-label="搜索状态效果"
+                  /><select
+                    class="select"
+                    id="buffFilter"
+                    aria-label="状态效果类别"
+                  >
+                    <option value="all">全部分类</option>
+                    <option value="pos">正面 Buff</option>
+                    <option value="neg">负面 Debuff</option>
+                    <option value="neu">中性效果</option>
+                  </select>
+                </div>
+                <div id="buffCatalog"></div>
+                <p class="hint">
+                  可单独修改任意效果的等级；瞬间治疗、瞬间伤害默认输出一次短时指令。极端等级可能导致控制困难、伤害异常或性能问题。
+                </p>
+              </div>
+            </section>
+            <section class="card">
+              <div class="cardhead">
+                <h2><span class="index">03</span>状态效果指令</h2>
+                <span class="buff-counter" id="buffOutCount"></span>
+              </div>
+              <div class="body">
+                <div class="buff-action" style="margin-bottom: 12px">
+                  <button class="btn primary" id="buffCopy">复制全部</button
+                  ><button class="btn" id="buffTxt">TXT</button
+                  ><button class="btn" id="buffFn">MCFUNCTION</button>
+                </div>
+                <div class="buff-out" id="buffOutput"></div>
+                <p class="hint">
+                  批量指令请逐行执行，或导入对应版本的函数文件。旧版 Java
+                  1.8–1.11 不支持函数文件。
+                </p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+      <p class="legal" lang="en">
+        Not an official Minecraft product. Not approved by or associated with
+        Mojang or Microsoft.
+      </p>
+      <footer class="footer">
+        <details>
+          <summary>版本依据、使用说明与限制</summary>
+          <p>
+            开启作弊并拥有指令权限。指令可写入的数值不等于实际效果。先用原版等级，在备份世界测试。
+          </p>
+          <p>
+            <a
+              href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-5"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Java 1.20.5</a
+            >
+            ·
+            <a
+              href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-5"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Java 1.21.5</a
+            >
+            ·
+            <a
+              href="https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/enchant"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Bedrock /enchant</a
+            >
+            ·
+            <a
+              href="https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/effect"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Bedrock /effect</a
+            >
+          </p>
+        </details>
+        <span>WHITE DRAGON LAB / v1.2.0</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <!-- Standalone offline distribution -->
+    <script>
+'use strict';
+// Generated from data/*.json by npm run build.
+const FORGE_DATA = {
+  "versions": {
+    "java": [
+      "26.4",
+      "26.3",
+      "26.2",
+      "26.1.2",
+      "26.1.1",
+      "26.1",
+      "1.21.11",
+      "1.21.10",
+      "1.21.9",
+      "1.21.8",
+      "1.21.7",
+      "1.21.6",
+      "1.21.5",
+      "1.21.4",
+      "1.21.3",
+      "1.21.2",
+      "1.21.1",
+      "1.21",
+      "1.20.6",
+      "1.20.5",
+      "1.20.4",
+      "1.20.3",
+      "1.20.2",
+      "1.20.1",
+      "1.20",
+      "1.19.4",
+      "1.19.3",
+      "1.19.2",
+      "1.19.1",
+      "1.19",
+      "1.18.2",
+      "1.18.1",
+      "1.18",
+      "1.17.1",
+      "1.17",
+      "1.16.5",
+      "1.16.4",
+      "1.16.3",
+      "1.16.2",
+      "1.16.1",
+      "1.16",
+      "1.15.2",
+      "1.15.1",
+      "1.15",
+      "1.14.4",
+      "1.14.3",
+      "1.14.2",
+      "1.14.1",
+      "1.14",
+      "1.13.2",
+      "1.13.1",
+      "1.13",
+      "1.12.2",
+      "1.12.1",
+      "1.12",
+      "1.11.2",
+      "1.11.1",
+      "1.11",
+      "1.10.2",
+      "1.10.1",
+      "1.10",
+      "1.9.4",
+      "1.9.3",
+      "1.9.2",
+      "1.9.1",
+      "1.9",
+      "1.8.9",
+      "1.8.8",
+      "1.8.7",
+      "1.8.6",
+      "1.8.5",
+      "1.8.4",
+      "1.8.3",
+      "1.8.2",
+      "1.8.1",
+      "1.8"
+    ],
+    "bedrock": [
+      "26.70",
+      "26.60",
+      "26.50",
+      "26.40",
+      "26.30",
+      "26.20",
+      "26.10",
+      "26.0",
+      "1.21.130",
+      "1.21.111",
+      "1.21.40",
+      "1.21.0",
+      "1.20.0"
+    ]
+  },
+  "enchantments": [
+    [
+      "protection",
+      "保护",
+      4,
+      "armor",
+      "armor",
+      "1.8",
+      0
+    ],
+    [
+      "fire_protection",
+      "火焰保护",
+      4,
+      "armor",
+      "armor",
+      "1.8",
+      1
+    ],
+    [
+      "blast_protection",
+      "爆炸保护",
+      4,
+      "armor",
+      "armor",
+      "1.8",
+      3
+    ],
+    [
+      "projectile_protection",
+      "弹射物保护",
+      4,
+      "armor",
+      "armor",
+      "1.8",
+      4
+    ],
+    [
+      "feather_falling",
+      "摔落保护",
+      4,
+      "armor",
+      "boots",
+      "1.8",
+      2
+    ],
+    [
+      "respiration",
+      "水下呼吸",
+      3,
+      "armor",
+      "helmet turtle_helmet",
+      "1.8",
+      5
+    ],
+    [
+      "aqua_affinity",
+      "水下速掘",
+      1,
+      "armor",
+      "helmet turtle_helmet",
+      "1.8",
+      6
+    ],
+    [
+      "thorns",
+      "荆棘",
+      3,
+      "armor",
+      "armor",
+      "1.8",
+      7
+    ],
+    [
+      "depth_strider",
+      "深海探索者",
+      3,
+      "armor",
+      "boots",
+      "1.8",
+      8
+    ],
+    [
+      "frost_walker",
+      "冰霜行者",
+      2,
+      "armor",
+      "boots",
+      "1.9",
+      9
+    ],
+    [
+      "soul_speed",
+      "灵魂疾行",
+      3,
+      "armor",
+      "boots",
+      "1.16"
+    ],
+    [
+      "swift_sneak",
+      "迅捷潜行",
+      3,
+      "armor",
+      "leggings",
+      "1.19"
+    ],
+    [
+      "sharpness",
+      "锋利",
+      5,
+      "weapon",
+      "sword axe spear",
+      "1.8",
+      16
+    ],
+    [
+      "smite",
+      "亡灵杀手",
+      5,
+      "weapon",
+      "sword axe spear mace",
+      "1.8",
+      17
+    ],
+    [
+      "bane_of_arthropods",
+      "节肢杀手",
+      5,
+      "weapon",
+      "sword axe spear mace",
+      "1.8",
+      18
+    ],
+    [
+      "knockback",
+      "击退",
+      2,
+      "weapon",
+      "sword spear",
+      "1.8",
+      19
+    ],
+    [
+      "fire_aspect",
+      "火焰附加",
+      2,
+      "weapon",
+      "sword spear mace",
+      "1.8",
+      20
+    ],
+    [
+      "looting",
+      "抢夺",
+      3,
+      "weapon",
+      "sword spear",
+      "1.8",
+      21
+    ],
+    [
+      "sweeping_edge",
+      "横扫之刃",
+      3,
+      "weapon",
+      "sword",
+      "1.11.1",
+      22,
+      "-"
+    ],
+    [
+      "density",
+      "致密",
+      5,
+      "weapon",
+      "mace",
+      "1.21"
+    ],
+    [
+      "breach",
+      "破甲",
+      4,
+      "weapon",
+      "mace",
+      "1.21"
+    ],
+    [
+      "wind_burst",
+      "风爆",
+      3,
+      "weapon",
+      "mace",
+      "1.21"
+    ],
+    [
+      "lunge",
+      "突进",
+      3,
+      "weapon",
+      "spear",
+      "1.21.11"
+    ],
+    [
+      "efficiency",
+      "效率",
+      5,
+      "tool",
+      "pickaxe axe shovel hoe shears",
+      "1.8",
+      32
+    ],
+    [
+      "silk_touch",
+      "精准采集",
+      1,
+      "tool",
+      "pickaxe axe shovel hoe",
+      "1.8",
+      33
+    ],
+    [
+      "fortune",
+      "时运",
+      3,
+      "tool",
+      "pickaxe axe shovel hoe",
+      "1.8",
+      35
+    ],
+    [
+      "luck_of_the_sea",
+      "海之眷顾",
+      3,
+      "tool",
+      "fishing_rod",
+      "1.8",
+      61
+    ],
+    [
+      "lure",
+      "饵钓",
+      3,
+      "tool",
+      "fishing_rod",
+      "1.8",
+      62
+    ],
+    [
+      "power",
+      "力量",
+      5,
+      "range",
+      "bow",
+      "1.8",
+      48
+    ],
+    [
+      "punch",
+      "冲击",
+      2,
+      "range",
+      "bow",
+      "1.8",
+      49
+    ],
+    [
+      "flame",
+      "火矢",
+      1,
+      "range",
+      "bow",
+      "1.8",
+      50
+    ],
+    [
+      "infinity",
+      "无限",
+      1,
+      "range",
+      "bow",
+      "1.8",
+      51
+    ],
+    [
+      "multishot",
+      "多重射击",
+      1,
+      "range",
+      "crossbow",
+      "1.14"
+    ],
+    [
+      "piercing",
+      "穿透",
+      4,
+      "range",
+      "crossbow",
+      "1.14"
+    ],
+    [
+      "quick_charge",
+      "快速装填",
+      3,
+      "range",
+      "crossbow",
+      "1.14"
+    ],
+    [
+      "loyalty",
+      "忠诚",
+      3,
+      "range",
+      "trident",
+      "1.13"
+    ],
+    [
+      "impaling",
+      "穿刺",
+      5,
+      "range",
+      "trident",
+      "1.13"
+    ],
+    [
+      "riptide",
+      "激流",
+      3,
+      "range",
+      "trident",
+      "1.13"
+    ],
+    [
+      "channeling",
+      "引雷",
+      1,
+      "range",
+      "trident",
+      "1.13"
+    ],
+    [
+      "unbreaking",
+      "耐久",
+      3,
+      "general",
+      "damageable",
+      "1.8",
+      34
+    ],
+    [
+      "mending",
+      "经验修补",
+      1,
+      "general",
+      "damageable",
+      "1.9",
+      70
+    ],
+    [
+      "binding_curse",
+      "绑定诅咒",
+      1,
+      "curse",
+      "wearable",
+      "1.11",
+      10,
+      "binding"
+    ],
+    [
+      "vanishing_curse",
+      "消失诅咒",
+      1,
+      "curse",
+      "damageable",
+      "1.11",
+      71,
+      "vanishing"
+    ]
+  ],
+  "effects": [
+    [
+      "speed",
+      "速度",
+      "pos",
+      2
+    ],
+    [
+      "slowness",
+      "缓慢",
+      "neg",
+      2
+    ],
+    [
+      "haste",
+      "急迫",
+      "pos",
+      5
+    ],
+    [
+      "mining_fatigue",
+      "挖掘疲劳",
+      "neg",
+      3
+    ],
+    [
+      "strength",
+      "力量",
+      "pos",
+      5
+    ],
+    [
+      "instant_health",
+      "瞬间治疗",
+      "pos",
+      2,
+      "1.8",
+      "1.20.0",
+      null,
+      true
+    ],
+    [
+      "instant_damage",
+      "瞬间伤害",
+      "neg",
+      1,
+      "1.8",
+      "1.20.0",
+      null,
+      true
+    ],
+    [
+      "jump_boost",
+      "跳跃提升",
+      "pos",
+      2
+    ],
+    [
+      "nausea",
+      "反胃",
+      "neg",
+      1
+    ],
+    [
+      "regeneration",
+      "生命恢复",
+      "pos",
+      5
+    ],
+    [
+      "resistance",
+      "抗性提升",
+      "pos",
+      5
+    ],
+    [
+      "fire_resistance",
+      "抗火",
+      "pos",
+      1
+    ],
+    [
+      "water_breathing",
+      "水下呼吸",
+      "pos",
+      1
+    ],
+    [
+      "invisibility",
+      "隐身",
+      "pos",
+      1
+    ],
+    [
+      "blindness",
+      "失明",
+      "neg",
+      1
+    ],
+    [
+      "night_vision",
+      "夜视",
+      "pos",
+      1
+    ],
+    [
+      "hunger",
+      "饥饿",
+      "neg",
+      2
+    ],
+    [
+      "weakness",
+      "虚弱",
+      "neg",
+      2
+    ],
+    [
+      "poison",
+      "中毒",
+      "neg",
+      1
+    ],
+    [
+      "wither",
+      "凋零",
+      "neg",
+      1
+    ],
+    [
+      "health_boost",
+      "生命提升",
+      "pos",
+      5
+    ],
+    [
+      "absorption",
+      "伤害吸收",
+      "pos",
+      5
+    ],
+    [
+      "saturation",
+      "饱和",
+      "pos",
+      1
+    ],
+    [
+      "glowing",
+      "发光",
+      "neu",
+      1,
+      "1.9",
+      "-"
+    ],
+    [
+      "levitation",
+      "飘浮",
+      "neg",
+      1,
+      "1.9"
+    ],
+    [
+      "luck",
+      "幸运",
+      "pos",
+      5,
+      "1.9",
+      "-"
+    ],
+    [
+      "unluck",
+      "霉运",
+      "neg",
+      1,
+      "1.9",
+      "-"
+    ],
+    [
+      "fatal_poison",
+      "致命中毒",
+      "neg",
+      1,
+      "-"
+    ],
+    [
+      "slow_falling",
+      "缓降",
+      "pos",
+      1,
+      "1.13"
+    ],
+    [
+      "conduit_power",
+      "潮涌能量",
+      "pos",
+      1,
+      "1.13"
+    ],
+    [
+      "dolphins_grace",
+      "海豚的恩惠",
+      "pos",
+      1,
+      "1.13",
+      "-"
+    ],
+    [
+      "bad_omen",
+      "不祥之兆",
+      "neu",
+      1,
+      "1.14"
+    ],
+    [
+      "hero_of_the_village",
+      "村庄英雄",
+      "pos",
+      5,
+      "1.14",
+      "1.20.0",
+      "village_hero"
+    ],
+    [
+      "darkness",
+      "黑暗",
+      "neg",
+      1,
+      "1.19"
+    ],
+    [
+      "trial_omen",
+      "试炼之兆",
+      "neu",
+      1,
+      "1.21",
+      "1.21.0"
+    ],
+    [
+      "raid_omen",
+      "袭击之兆",
+      "neu",
+      1,
+      "1.21",
+      "1.21.0"
+    ],
+    [
+      "wind_charged",
+      "蓄风",
+      "neg",
+      1,
+      "1.21",
+      "1.21.0"
+    ],
+    [
+      "weaving",
+      "盘丝",
+      "neg",
+      1,
+      "1.21",
+      "1.21.0"
+    ],
+    [
+      "oozing",
+      "渗浆",
+      "neg",
+      1,
+      "1.21",
+      "1.21.0"
+    ],
+    [
+      "infested",
+      "寄生",
+      "neg",
+      1,
+      "1.21",
+      "1.21.0"
+    ],
+    [
+      "breath_of_the_nautilus",
+      "鹦鹉螺之息",
+      "pos",
+      1,
+      "1.21.11",
+      "1.21.130"
+    ],
+    [
+      "freezing",
+      "冰冻",
+      "neg",
+      1,
+      "26.4",
+      "26.70"
+    ]
+  ],
+  "items": [
+    [
+      [
+        "sword",
+        "剑",
+        "1.8",
+        "weapon"
+      ],
+      [
+        "spear",
+        "矛",
+        "1.21.11",
+        "weapon"
+      ],
+      [
+        "mace",
+        "重锤",
+        "1.21",
+        "fixed"
+      ],
+      [
+        "trident",
+        "三叉戟",
+        "1.13",
+        "fixed"
+      ],
+      [
+        "bow",
+        "弓",
+        "1.8",
+        "fixed"
+      ],
+      [
+        "crossbow",
+        "弩",
+        "1.14",
+        "fixed"
+      ],
+      [
+        "armor_set",
+        "全套盔甲（4件）",
+        "1.8",
+        "armor"
+      ],
+      [
+        "helmet",
+        "头盔",
+        "1.8",
+        "armor"
+      ],
+      [
+        "chestplate",
+        "胸甲",
+        "1.8",
+        "armor"
+      ],
+      [
+        "leggings",
+        "护腿",
+        "1.8",
+        "armor"
+      ],
+      [
+        "boots",
+        "靴子",
+        "1.8",
+        "armor"
+      ],
+      [
+        "tool_set",
+        "工具套装（4件）",
+        "1.8",
+        "weapon"
+      ],
+      [
+        "pickaxe",
+        "镐",
+        "1.8",
+        "weapon"
+      ],
+      [
+        "axe",
+        "斧",
+        "1.8",
+        "weapon"
+      ],
+      [
+        "shovel",
+        "铲",
+        "1.8",
+        "weapon"
+      ],
+      [
+        "hoe",
+        "锄",
+        "1.8",
+        "weapon"
+      ],
+      [
+        "elytra",
+        "鞘翅",
+        "1.9",
+        "fixed"
+      ],
+      [
+        "shield",
+        "盾牌",
+        "1.9",
+        "fixed"
+      ],
+      [
+        "turtle_helmet",
+        "海龟壳",
+        "1.13",
+        "fixed"
+      ],
+      [
+        "fishing_rod",
+        "钓鱼竿",
+        "1.8",
+        "fixed"
+      ],
+      [
+        "shears",
+        "剪刀",
+        "1.8",
+        "fixed"
+      ],
+      [
+        "flint_and_steel",
+        "打火石",
+        "1.8",
+        "fixed"
+      ],
+      [
+        "carrot_on_a_stick",
+        "胡萝卜钓竿",
+        "1.8",
+        "fixed"
+      ],
+      [
+        "warped_fungus_on_a_stick",
+        "诡异菌钓竿",
+        "1.16",
+        "fixed"
+      ],
+      [
+        "enchanted_book",
+        "附魔书",
+        "1.8",
+        "fixed"
+      ],
+      [
+        "stick",
+        "木棍（跨装备实验）",
+        "1.8",
+        "fixed"
+      ]
+    ],
+    [
+      [
+        "netherite",
+        "下界合金",
+        "1.16"
+      ],
+      [
+        "diamond",
+        "钻石",
+        "1.8"
+      ],
+      [
+        "iron",
+        "铁",
+        "1.8"
+      ],
+      [
+        "copper",
+        "铜",
+        "1.21.9"
+      ],
+      [
+        "golden",
+        "金",
+        "1.8"
+      ],
+      [
+        "stone",
+        "石",
+        "1.8"
+      ],
+      [
+        "wooden",
+        "木",
+        "1.8"
+      ],
+      [
+        "leather",
+        "皮革",
+        "1.8"
+      ],
+      [
+        "chainmail",
+        "锁链",
+        "1.8"
+      ]
+    ]
+  ],
+  "presets": {
+    "gear": {
+      "creator": {
+        "kind": "armor_set",
+        "mode": "applicable",
+        "level": "cap",
+        "conflicts": false
+      },
+      "extreme": {
+        "kind": "sword",
+        "mode": "all",
+        "level": "cap",
+        "conflicts": true
+      },
+      "survival": {
+        "kind": "armor_set",
+        "mode": "applicable",
+        "level": "normal",
+        "conflicts": false
+      },
+      "pvp": {
+        "kind": "sword",
+        "mode": "applicable",
+        "level": "normal",
+        "conflicts": false
+      },
+      "mining": {
+        "kind": "tool_set",
+        "mode": "applicable",
+        "level": "normal",
+        "conflicts": false
+      },
+      "diving": {
+        "kind": "helmet",
+        "mode": "custom",
+        "level": "normal",
+        "conflicts": false,
+        "selected": [
+          "respiration",
+          "aqua_affinity",
+          "unbreaking",
+          "mending"
+        ]
+      }
+    },
+    "effects": {
+      "god": [
+        "speed",
+        "haste",
+        "strength",
+        "jump_boost",
+        "regeneration",
+        "resistance",
+        "fire_resistance",
+        "water_breathing",
+        "night_vision",
+        "health_boost",
+        "absorption",
+        "saturation",
+        "slow_falling",
+        "luck",
+        "conduit_power",
+        "dolphins_grace"
+      ],
+      "survival": [
+        "regeneration",
+        "resistance",
+        "fire_resistance",
+        "night_vision"
+      ],
+      "pvp": [
+        "speed",
+        "strength",
+        "resistance"
+      ],
+      "mining": [
+        "haste",
+        "night_vision",
+        "fire_resistance"
+      ],
+      "diving": [
+        "water_breathing",
+        "conduit_power",
+        "night_vision",
+        "dolphins_grace"
+      ],
+      "parkour": [
+        "speed",
+        "jump_boost",
+        "slow_falling"
+      ],
+      "prank": [
+        "glowing",
+        "slowness",
+        "levitation",
+        "nausea"
+      ]
+    }
+  },
+  "locales": {
+    "en-US": {
+      "本地运行 · OFFLINE": "Offline ready",
+      "切换主题": "Switch theme",
+      "☼ 切换主题": "☼ Theme",
+      "☾ 切换主题": "☾ Theme",
+      "附魔指令工坊": "Enchant Forge",
+      "从全附魔神兵到个人状态效果。选择版本，配置指令，离线生成。": "Build enchanted gear and status effects. Pick an edition and release, then generate commands offline.",
+      "指令等级上限": "Level cap",
+      "输出附魔 / 并集": "Unique enchantments",
+      "生成装备数": "Items",
+      "选中状态效果": "Selected effects",
+      "生成指令数": "Commands",
+      "工坊模块": "Workbenches",
+      "01 / 装备附魔": "01 / Enchantments",
+      "02 / 个人 Buff · 状态效果": "02 / Status effects",
+      "装备与版本": "Equipment & version",
+      "重置": "Reset",
+      "游戏版本": "Edition",
+      "Java 版": "Java Edition",
+      "基岩版": "Bedrock Edition",
+      "具体版本": "Game version",
+      "装备类型": "Equipment",
+      "材质": "Material",
+      "固定材质": "Fixed material",
+      "数量 / 每件": "Quantity per item",
+      "目标玩家": "Target player",
+      "@p / @s / 玩家名": "@p / @s / player name",
+      "支持简单选择器与玩家名；基岩版默认 @s。": "Use a simple selector or a player name. Bedrock defaults to @s.",
+      "附魔模式": "Enchantment mode",
+      "全附魔": "All enchantments",
+      "适用附魔": "Applicable only",
+      "自定义": "Custom",
+      "等级策略": "Level policy",
+      "当前版本极限": "Version maximum",
+      "255 级": "Level 255",
+      "32767 级": "Level 32,767",
+      "原版最高等级": "Vanilla maximum",
+      "自定义统一等级": "Custom shared level",
+      "允许绑定诅咒": "Allow Curse of Binding",
+      "允许消失诅咒": "Allow Curse of Vanishing",
+      "无限耐久（Unbreakable）": "Unbreakable",
+      "自定义名称（可留空）": "Custom name (optional)",
+      "例如：白龙 · 星谕裁决": "e.g. White Dragon · Starfall",
+      "可用 {item} 插入装备名称。支持 Java 版。": "Use {item} to insert the English equipment name. Java only.",
+      "名称使用克莱因蓝": "Color the name Klein blue",
+      "附魔配置": "Enchantments",
+      "搜索中文 / 英文 ID": "Search names or IDs",
+      "搜索附魔": "Search enchantments",
+      "筛选类别": "Filter by category",
+      "所有类别": "All categories",
+      "武器": "Weapons",
+      "防具": "Armor",
+      "工具": "Tools",
+      "远程": "Ranged",
+      "通用": "General",
+      "诅咒": "Curses",
+      "全选": "Select all",
+      "清空": "Clear selection",
+      "指令输出": "Commands",
+      "复制全部": "Copy all",
+      "复制": "Copy",
+      "状态效果配置": "Effect settings",
+      "聊天栏 @s 是自己；命令方块使用 @p 或玩家名。": "In chat, @s targets yourself. In command blocks, use @p or a player name.",
+      "统一等级策略": "Shared effect level",
+      "实用等级（每项独立）": "Practical levels (per effect)",
+      "I / 1 级": "I / Level 1",
+      "V / 5 级": "V / Level 5",
+      "255 级（参数 254）": "Level 255 (amplifier 254)",
+      "256 级（参数 255）": "Level 256 (amplifier 255)",
+      "游戏显示等级 = amplifier + 1。状态效果不能达到 32767 级。": "Displayed level = amplifier + 1. Effects cannot reach level 32,767.",
+      "持续时间": "Duration",
+      "无限时长（支持时）": "Infinite (when supported)",
+      "30 秒": "30 seconds",
+      "10 分钟": "10 minutes",
+      "1 小时": "1 hour",
+      "24 小时": "24 hours",
+      "100 万秒": "1,000,000 seconds",
+      "自定义秒数": "Custom seconds",
+      "隐藏粒子": "Hide particles",
+      "指令操作": "Action",
+      "给予": "Apply",
+      "清除所选": "Clear selected",
+      "全部清除": "Clear all",
+      "状态效果库": "Effect catalog",
+      "实用神力": "Practical power",
+      "全部正面": "All positive",
+      "全部负面": "All negative",
+      "全部中性": "All neutral",
+      "全部效果": "All effects",
+      "取消全选": "Deselect all",
+      "搜索状态效果 / ID": "Search effects or IDs",
+      "搜索状态效果": "Search effects",
+      "状态效果类别": "Effect category",
+      "全部分类": "All categories",
+      "正面 Buff": "Positive effects",
+      "负面 Debuff": "Negative effects",
+      "中性效果": "Neutral effects",
+      "状态效果指令": "Effect commands",
+      "可单独修改任意效果的等级；瞬间治疗、瞬间伤害默认输出一次短时指令。极端等级可能导致控制困难、伤害异常或性能问题。": "Override each effect separately. Instant Health and Instant Damage use a short command. Extreme levels can cause control, damage or performance issues.",
+      "批量指令请逐行执行，或导入对应版本的函数文件。旧版 Java 1.8–1.11 不支持函数文件。": "Run commands one line at a time or import a compatible function file. Java 1.8–1.11 does not support functions.",
+      "版本依据、使用说明与限制": "References, usage & limits",
+      "开启作弊并拥有指令权限。指令可写入的数值不等于实际效果。先用原版等级，在备份世界测试。": "Enable cheats or obtain operator permissions. A stored level is not a gameplay guarantee. Start with vanilla levels and test in a backup world.",
+      "装备预设": "Gear preset",
+      "选择预设": "Choose a preset",
+      "实验性互斥组合": "Allow incompatible combinations",
+      "创世神装备": "Creator gear",
+      "全附魔极限装备": "Maxed-out gear",
+      "生存辅助": "Survival",
+      "PVP 战斗": "PvP",
+      "高效采矿": "Mining",
+      "水下探索": "Underwater",
+      "跑酷辅助": "Parkour",
+      "恶作剧模式": "Prank mode",
+      "状态效果清除": "Clear effects",
+      "剑": "Sword",
+      "矛": "Spear",
+      "重锤": "Mace",
+      "三叉戟": "Trident",
+      "弓": "Bow",
+      "弩": "Crossbow",
+      "全套盔甲（4件）": "Full armor set (4 pieces)",
+      "头盔": "Helmet",
+      "胸甲": "Chestplate",
+      "护腿": "Leggings",
+      "靴子": "Boots",
+      "工具套装（4件）": "Tool set (4 pieces)",
+      "镐": "Pickaxe",
+      "斧": "Axe",
+      "铲": "Shovel",
+      "锄": "Hoe",
+      "鞘翅": "Elytra",
+      "盾牌": "Shield",
+      "海龟壳": "Turtle Shell",
+      "钓鱼竿": "Fishing Rod",
+      "剪刀": "Shears",
+      "打火石": "Flint and Steel",
+      "胡萝卜钓竿": "Carrot on a Stick",
+      "诡异菌钓竿": "Warped Fungus on a Stick",
+      "附魔书": "Enchanted Book",
+      "木棍（跨装备实验）": "Stick (experimental)",
+      "下界合金": "Netherite",
+      "钻石": "Diamond",
+      "铁": "Iron",
+      "铜": "Copper",
+      "金": "Golden",
+      "石": "Stone",
+      "木": "Wooden",
+      "皮革": "Leather",
+      "锁链": "Chainmail",
+      "最新内置版本": "Latest listed release",
+      "保护": "Protection",
+      "火焰保护": "Fire Protection",
+      "爆炸保护": "Blast Protection",
+      "弹射物保护": "Projectile Protection",
+      "摔落保护": "Feather Falling",
+      "水下呼吸": "Water Breathing",
+      "水下速掘": "Aqua Affinity",
+      "荆棘": "Thorns",
+      "深海探索者": "Depth Strider",
+      "冰霜行者": "Frost Walker",
+      "灵魂疾行": "Soul Speed",
+      "迅捷潜行": "Swift Sneak",
+      "锋利": "Sharpness",
+      "亡灵杀手": "Smite",
+      "节肢杀手": "Bane of Arthropods",
+      "击退": "Knockback",
+      "火焰附加": "Fire Aspect",
+      "抢夺": "Looting",
+      "横扫之刃": "Sweeping Edge",
+      "致密": "Density",
+      "破甲": "Breach",
+      "风爆": "Wind Burst",
+      "突进": "Lunge",
+      "效率": "Efficiency",
+      "精准采集": "Silk Touch",
+      "时运": "Fortune",
+      "海之眷顾": "Luck of the Sea",
+      "饵钓": "Lure",
+      "力量": "Strength",
+      "冲击": "Punch",
+      "火矢": "Flame",
+      "无限": "Infinity",
+      "多重射击": "Multishot",
+      "穿透": "Piercing",
+      "快速装填": "Quick Charge",
+      "忠诚": "Loyalty",
+      "穿刺": "Impaling",
+      "激流": "Riptide",
+      "引雷": "Channeling",
+      "耐久": "Unbreaking",
+      "经验修补": "Mending",
+      "绑定诅咒": "Curse of Binding",
+      "消失诅咒": "Curse of Vanishing",
+      "速度": "Speed",
+      "缓慢": "Slowness",
+      "急迫": "Haste",
+      "挖掘疲劳": "Mining Fatigue",
+      "瞬间治疗": "Instant Health",
+      "瞬间伤害": "Instant Damage",
+      "跳跃提升": "Jump Boost",
+      "反胃": "Nausea",
+      "生命恢复": "Regeneration",
+      "抗性提升": "Resistance",
+      "抗火": "Fire Resistance",
+      "隐身": "Invisibility",
+      "失明": "Blindness",
+      "夜视": "Night Vision",
+      "饥饿": "Hunger",
+      "虚弱": "Weakness",
+      "中毒": "Poison",
+      "凋零": "Wither",
+      "生命提升": "Health Boost",
+      "伤害吸收": "Absorption",
+      "饱和": "Saturation",
+      "发光": "Glowing",
+      "飘浮": "Levitation",
+      "幸运": "Luck",
+      "霉运": "Unluck",
+      "致命中毒": "Fatal Poison",
+      "缓降": "Slow Falling",
+      "潮涌能量": "Conduit Power",
+      "海豚的恩惠": "Dolphin’s Grace",
+      "不祥之兆": "Bad Omen",
+      "村庄英雄": "Hero of the Village",
+      "黑暗": "Darkness",
+      "试炼之兆": "Trial Omen",
+      "袭击之兆": "Raid Omen",
+      "蓄风": "Wind Charged",
+      "盘丝": "Weaving",
+      "渗浆": "Oozing",
+      "寄生": "Infested",
+      "鹦鹉螺之息": "Breath of the Nautilus",
+      "冰冻": "Freezing",
+      "已复制指令": "Commands copied",
+      "复制失败，请手动选择输出文本": "Could not copy. Select and copy the text manually.",
+      "已导出 {file}": "Exported {file}",
+      "目标格式不支持，请检查游戏版本与目标。": "Unsupported target. Check edition, game version and player selector.",
+      "没有符合条件的附魔": "No matching enchantments",
+      "没有匹配的状态效果。": "No matching effects.",
+      "选择状态效果后生成指令。": "Select effects to generate commands.",
+      "瞬时": "Instant",
+      "可逐项编辑": "Individual editing",
+      "点击任意附魔切换自定义": "Select an enchantment to enter Custom",
+      "{name}等级": "{name} level",
+      "旧版 /give：数字 ID + ench NBT": "Legacy /give: numeric IDs and ench NBT",
+      "经典 /give：Enchantments NBT": "Classic /give: Enchantments NBT",
+      "组件语法：enchantments={levels:{…}}": "Component syntax: enchantments={levels:{…}}",
+      "新组件语法：enchantments={…}": "Flattened components: enchantments={…}",
+      "分步 /give + /enchant · 正常附魔限制": "Separate /give and /enchant · Vanilla limits",
+      "基岩版仅生成适用且互不冲突的附魔；自定义可手动挑选。": "Bedrock only supports compatible, applicable enchantments. Choose Custom to pick them yourself.",
+      "强制写入该版本全部原版附魔，跨装备与互斥附魔也可写入。": "Writes all supported enchantments, including inapplicable and incompatible combinations.",
+      "仅选择该装备适用的附魔；可选择是否允许互斥组合。": "Choose applicable enchantments. Incompatible pairs require opting in.",
+      "点击下方附魔复选框，并可逐项覆盖等级。": "Select enchantments below and override levels individually.",
+      "基岩版原版指令不支持超限附魔；自动采用正常最高等级。": "Vanilla Bedrock commands use the normal enchantment caps.",
+      "该版本实际最多 255，已自动降为 255。": "This version caps levels at 255. The result has been lowered to 255.",
+      "超出上限，输出将自动截断至 {cap}。": "Above the cap. Output is limited to {cap}.",
+      "当前版本可生成 1–{cap} 级，实际效果可能另有上限。": "Generates levels 1–{cap}. Individual effects can cap lower.",
+      "基岩版原版限制 ·": "Vanilla Bedrock limits ·",
+      "旧版超限模式 ·": "Legacy extreme levels ·",
+      "不输出伪造的 255 / 32767 级命令，也不生成无限耐久或命令改名。请逐件手持装备执行。": "Vanilla Bedrock cannot apply extreme levels, unbreakability or custom names this way. Enchant the held item manually.",
+      "支持最高 32767 级 NBT。部分高等级效果可能异常，请先备份世界。": "NBT supports up to level 32,767. Extreme effects can behave unexpectedly; back up your world first.",
+      "当前实际附魔上限 255。跨装备、互斥附魔可写入；不保证全部生效。": "Effective levels cap at 255. Inapplicable or incompatible enchantments may be stored without taking effect.",
+      "显示 {count} 项。": "Showing {count}.",
+      "诅咒默认关闭，可在左侧开启。": "Curses are off by default.",
+      "已启用诅咒，请注意死亡消失和绑定效果。": "Curses enabled. Check Binding and Vanishing before use.",
+      "单项等级覆盖统一策略；改变等级策略时清除覆盖。": "Per-item values override the shared policy. Changing the policy clears overrides.",
+      "种附魔": "enchantments",
+      "条指令": "commands",
+      "{count} 条": "{count} commands",
+      "基岩版 /effect 目标 效果": "Bedrock /effect target effect",
+      "Java /effect give 目标 效果": "Java /effect give target effect",
+      "旧版 Java /effect 目标 效果": "Legacy Java /effect target effect",
+      "支持 infinite 真正无限时长。": "Supports infinite duration.",
+      "不支持 infinite；选择无限时自动使用 100 万秒。": "Infinite is unavailable; the preset uses 1,000,000 seconds instead.",
+      "该版本不支持 infinite，自动改为 100 万秒。": "Infinite is unavailable; using 1,000,000 seconds.",
+      "旧版 Java 的 128–255 amplifier 可能溢出或异常，请测试。": "Legacy Java amplifier values from 128 to 255 may overflow or behave unexpectedly.",
+      "已选择负面效果；高等级伤害可能导致角色立即死亡。": "Negative effects selected. High-level effects can kill players instantly.",
+      "极高等级不保证更强效果，部分属性会封顶或难以控制。": "Extreme levels can hit effect caps, cause control problems or hurt performance.",
+      "瞬间治疗 / 伤害固定使用 1 秒，不承诺持续效果。": "Instant effects use a one-second command, not a continuous effect.",
+      "状态效果等级与装备附魔独立。请开启作弊或确保拥有指令权限。": "Effects are independent of equipment enchantments. Enable cheats or obtain permission.",
+      "已排除互斥附魔：{names}": "Excluded incompatible enchantments: {names}",
+      "先执行 /give，把新装备拿在主手，再逐条执行 /enchant。每次只处理一件装备。": "Run /give, hold the new item, then run each /enchant. Handle one item at a time.",
+      "长指令：建议使用命令方块（可去掉开头 /）或函数文件。": "Long command: use a command block or a function file where supported.",
+      "含跨装备附魔；可以写入，但不保证在此装备上触发。": "Includes inapplicable enchantments. They may be stored but won't necessarily activate.",
+      "附魔书可储存超限等级，但铁砧转移仍受原版规则限制。": "Books store enchantments. Anvil transfers still follow vanilla rules.",
+      "请不要把多个装备的命令一次执行：每组 /give 后必须手动切换到对应装备，且多目标选择器可能不适用。": "Do not run equipment groups together. After each /give, hold the correct item before enchanting it.",
+      "开启作弊 / OP 后使用。函数文件已移除行首 /，需放入与版本匹配的数据包函数目录（1.12 使用旧函数目录）。复制全部为多行，不能直接一次性粘进聊天框。": "Enable cheats or obtain operator permissions. Function exports omit leading slashes and need the version-appropriate directory. Do not paste multiple commands into chat at once.",
+      "超原版等级可能导致严重卡顿、异常移动或大量掉落。请先备份世界。": "Above-vanilla levels can cause severe lag, abnormal movement or excessive drops. Back up your world first.",
+      "启用自定义名称颜色": "Enable name color",
+      "名称颜色（Java 1.16+）": "Name color (Java 1.16+)",
+      "可用 {item} 插入英文装备名。支持 Java 版。": "Use {item} to insert the English equipment name. Java only."
+    },
+    "zh-CN": {
+      "本地运行 · OFFLINE": "本地运行 · OFFLINE",
+      "切换主题": "切换主题",
+      "☼ 切换主题": "☼ 切换主题",
+      "☾ 切换主题": "☾ 切换主题",
+      "附魔指令工坊": "附魔指令工坊",
+      "从全附魔神兵到个人状态效果。选择版本，配置指令，离线生成。": "从全附魔神兵到个人状态效果。选择版本，配置指令，离线生成。",
+      "指令等级上限": "指令等级上限",
+      "输出附魔 / 并集": "输出附魔 / 并集",
+      "生成装备数": "生成装备数",
+      "选中状态效果": "选中状态效果",
+      "生成指令数": "生成指令数",
+      "工坊模块": "工坊模块",
+      "01 / 装备附魔": "01 / 装备附魔",
+      "02 / 个人 Buff · 状态效果": "02 / 个人 Buff · 状态效果",
+      "装备与版本": "装备与版本",
+      "重置": "重置",
+      "游戏版本": "游戏版本",
+      "Java 版": "Java 版",
+      "基岩版": "基岩版",
+      "具体版本": "具体版本",
+      "装备类型": "装备类型",
+      "材质": "材质",
+      "固定材质": "固定材质",
+      "数量 / 每件": "数量 / 每件",
+      "目标玩家": "目标玩家",
+      "@p / @s / 玩家名": "@p / @s / 玩家名",
+      "支持简单选择器与玩家名；基岩版默认 @s。": "支持简单选择器与玩家名；基岩版默认 @s。",
+      "附魔模式": "附魔模式",
+      "全附魔": "全附魔",
+      "适用附魔": "适用附魔",
+      "自定义": "自定义",
+      "等级策略": "等级策略",
+      "当前版本极限": "当前版本极限",
+      "255 级": "255 级",
+      "32767 级": "32767 级",
+      "原版最高等级": "原版最高等级",
+      "自定义统一等级": "自定义统一等级",
+      "允许绑定诅咒": "允许绑定诅咒",
+      "允许消失诅咒": "允许消失诅咒",
+      "无限耐久（Unbreakable）": "无限耐久（Unbreakable）",
+      "自定义名称（可留空）": "自定义名称（可留空）",
+      "例如：白龙 · 星谕裁决": "例如：白龙 · 星谕裁决",
+      "可用 {item} 插入装备名称。支持 Java 版。": "可用 {item} 插入装备名称。支持 Java 版。",
+      "名称使用克莱因蓝": "名称使用克莱因蓝",
+      "附魔配置": "附魔配置",
+      "搜索中文 / 英文 ID": "搜索中文 / 英文 ID",
+      "搜索附魔": "搜索附魔",
+      "筛选类别": "筛选类别",
+      "所有类别": "所有类别",
+      "武器": "武器",
+      "防具": "防具",
+      "工具": "工具",
+      "远程": "远程",
+      "通用": "通用",
+      "诅咒": "诅咒",
+      "全选": "全选",
+      "清空": "清空",
+      "指令输出": "指令输出",
+      "复制全部": "复制全部",
+      "复制": "复制",
+      "状态效果配置": "状态效果配置",
+      "聊天栏 @s 是自己；命令方块使用 @p 或玩家名。": "聊天栏 @s 是自己；命令方块使用 @p 或玩家名。",
+      "统一等级策略": "统一等级策略",
+      "实用等级（每项独立）": "实用等级（每项独立）",
+      "I / 1 级": "I / 1 级",
+      "V / 5 级": "V / 5 级",
+      "255 级（参数 254）": "255 级（参数 254）",
+      "256 级（参数 255）": "256 级（参数 255）",
+      "游戏显示等级 = amplifier + 1。状态效果不能达到 32767 级。": "游戏显示等级 = amplifier + 1。状态效果不能达到 32767 级。",
+      "持续时间": "持续时间",
+      "无限时长（支持时）": "无限时长（支持时）",
+      "30 秒": "30 秒",
+      "10 分钟": "10 分钟",
+      "1 小时": "1 小时",
+      "24 小时": "24 小时",
+      "100 万秒": "100 万秒",
+      "自定义秒数": "自定义秒数",
+      "隐藏粒子": "隐藏粒子",
+      "指令操作": "指令操作",
+      "给予": "给予",
+      "清除所选": "清除所选",
+      "全部清除": "全部清除",
+      "状态效果库": "状态效果库",
+      "实用神力": "实用神力",
+      "全部正面": "全部正面",
+      "全部负面": "全部负面",
+      "全部中性": "全部中性",
+      "全部效果": "全部效果",
+      "取消全选": "取消全选",
+      "搜索状态效果 / ID": "搜索状态效果 / ID",
+      "搜索状态效果": "搜索状态效果",
+      "状态效果类别": "状态效果类别",
+      "全部分类": "全部分类",
+      "正面 Buff": "正面 Buff",
+      "负面 Debuff": "负面 Debuff",
+      "中性效果": "中性效果",
+      "状态效果指令": "状态效果指令",
+      "可单独修改任意效果的等级；瞬间治疗、瞬间伤害默认输出一次短时指令。极端等级可能导致控制困难、伤害异常或性能问题。": "可单独修改任意效果的等级；瞬间治疗、瞬间伤害默认输出一次短时指令。极端等级可能导致控制困难、伤害异常或性能问题。",
+      "批量指令请逐行执行，或导入对应版本的函数文件。旧版 Java 1.8–1.11 不支持函数文件。": "批量指令请逐行执行，或导入对应版本的函数文件。旧版 Java 1.8–1.11 不支持函数文件。",
+      "版本依据、使用说明与限制": "版本依据、使用说明与限制",
+      "开启作弊并拥有指令权限。指令可写入的数值不等于实际效果。先用原版等级，在备份世界测试。": "开启作弊并拥有指令权限。指令可写入的数值不等于实际效果。先用原版等级，在备份世界测试。",
+      "装备预设": "装备预设",
+      "选择预设": "选择预设",
+      "实验性互斥组合": "实验性互斥组合",
+      "创世神装备": "创世神装备",
+      "全附魔极限装备": "全附魔极限装备",
+      "生存辅助": "生存辅助",
+      "PVP 战斗": "PVP 战斗",
+      "高效采矿": "高效采矿",
+      "水下探索": "水下探索",
+      "跑酷辅助": "跑酷辅助",
+      "恶作剧模式": "恶作剧模式",
+      "状态效果清除": "状态效果清除",
+      "剑": "剑",
+      "矛": "矛",
+      "重锤": "重锤",
+      "三叉戟": "三叉戟",
+      "弓": "弓",
+      "弩": "弩",
+      "全套盔甲（4件）": "全套盔甲（4件）",
+      "头盔": "头盔",
+      "胸甲": "胸甲",
+      "护腿": "护腿",
+      "靴子": "靴子",
+      "工具套装（4件）": "工具套装（4件）",
+      "镐": "镐",
+      "斧": "斧",
+      "铲": "铲",
+      "锄": "锄",
+      "鞘翅": "鞘翅",
+      "盾牌": "盾牌",
+      "海龟壳": "海龟壳",
+      "钓鱼竿": "钓鱼竿",
+      "剪刀": "剪刀",
+      "打火石": "打火石",
+      "胡萝卜钓竿": "胡萝卜钓竿",
+      "诡异菌钓竿": "诡异菌钓竿",
+      "附魔书": "附魔书",
+      "木棍（跨装备实验）": "木棍（跨装备实验）",
+      "下界合金": "下界合金",
+      "钻石": "钻石",
+      "铁": "铁",
+      "铜": "铜",
+      "金": "金",
+      "石": "石",
+      "木": "木",
+      "皮革": "皮革",
+      "锁链": "锁链",
+      "最新内置版本": "最新内置版本",
+      "保护": "保护",
+      "火焰保护": "火焰保护",
+      "爆炸保护": "爆炸保护",
+      "弹射物保护": "弹射物保护",
+      "摔落保护": "摔落保护",
+      "水下呼吸": "水下呼吸",
+      "水下速掘": "水下速掘",
+      "荆棘": "荆棘",
+      "深海探索者": "深海探索者",
+      "冰霜行者": "冰霜行者",
+      "灵魂疾行": "灵魂疾行",
+      "迅捷潜行": "迅捷潜行",
+      "锋利": "锋利",
+      "亡灵杀手": "亡灵杀手",
+      "节肢杀手": "节肢杀手",
+      "击退": "击退",
+      "火焰附加": "火焰附加",
+      "抢夺": "抢夺",
+      "横扫之刃": "横扫之刃",
+      "致密": "致密",
+      "破甲": "破甲",
+      "风爆": "风爆",
+      "突进": "突进",
+      "效率": "效率",
+      "精准采集": "精准采集",
+      "时运": "时运",
+      "海之眷顾": "海之眷顾",
+      "饵钓": "饵钓",
+      "力量": "力量",
+      "冲击": "冲击",
+      "火矢": "火矢",
+      "无限": "无限",
+      "多重射击": "多重射击",
+      "穿透": "穿透",
+      "快速装填": "快速装填",
+      "忠诚": "忠诚",
+      "穿刺": "穿刺",
+      "激流": "激流",
+      "引雷": "引雷",
+      "耐久": "耐久",
+      "经验修补": "经验修补",
+      "绑定诅咒": "绑定诅咒",
+      "消失诅咒": "消失诅咒",
+      "速度": "速度",
+      "缓慢": "缓慢",
+      "急迫": "急迫",
+      "挖掘疲劳": "挖掘疲劳",
+      "瞬间治疗": "瞬间治疗",
+      "瞬间伤害": "瞬间伤害",
+      "跳跃提升": "跳跃提升",
+      "反胃": "反胃",
+      "生命恢复": "生命恢复",
+      "抗性提升": "抗性提升",
+      "抗火": "抗火",
+      "隐身": "隐身",
+      "失明": "失明",
+      "夜视": "夜视",
+      "饥饿": "饥饿",
+      "虚弱": "虚弱",
+      "中毒": "中毒",
+      "凋零": "凋零",
+      "生命提升": "生命提升",
+      "伤害吸收": "伤害吸收",
+      "饱和": "饱和",
+      "发光": "发光",
+      "飘浮": "飘浮",
+      "幸运": "幸运",
+      "霉运": "霉运",
+      "致命中毒": "致命中毒",
+      "缓降": "缓降",
+      "潮涌能量": "潮涌能量",
+      "海豚的恩惠": "海豚的恩惠",
+      "不祥之兆": "不祥之兆",
+      "村庄英雄": "村庄英雄",
+      "黑暗": "黑暗",
+      "试炼之兆": "试炼之兆",
+      "袭击之兆": "袭击之兆",
+      "蓄风": "蓄风",
+      "盘丝": "盘丝",
+      "渗浆": "渗浆",
+      "寄生": "寄生",
+      "鹦鹉螺之息": "鹦鹉螺之息",
+      "冰冻": "冰冻",
+      "已复制指令": "已复制指令",
+      "复制失败，请手动选择输出文本": "复制失败，请手动选择输出文本",
+      "已导出 {file}": "已导出 {file}",
+      "目标格式不支持，请检查游戏版本与目标。": "目标格式不支持，请检查游戏版本与目标。",
+      "没有符合条件的附魔": "没有符合条件的附魔",
+      "没有匹配的状态效果。": "没有匹配的状态效果。",
+      "选择状态效果后生成指令。": "选择状态效果后生成指令。",
+      "瞬时": "瞬时",
+      "可逐项编辑": "可逐项编辑",
+      "点击任意附魔切换自定义": "点击任意附魔切换自定义",
+      "{name}等级": "{name}等级",
+      "旧版 /give：数字 ID + ench NBT": "旧版 /give：数字 ID + ench NBT",
+      "经典 /give：Enchantments NBT": "经典 /give：Enchantments NBT",
+      "组件语法：enchantments={levels:{…}}": "组件语法：enchantments={levels:{…}}",
+      "新组件语法：enchantments={…}": "新组件语法：enchantments={…}",
+      "分步 /give + /enchant · 正常附魔限制": "分步 /give + /enchant · 正常附魔限制",
+      "基岩版仅生成适用且互不冲突的附魔；自定义可手动挑选。": "基岩版仅生成适用且互不冲突的附魔；自定义可手动挑选。",
+      "强制写入该版本全部原版附魔，跨装备与互斥附魔也可写入。": "强制写入该版本全部原版附魔，跨装备与互斥附魔也可写入。",
+      "仅选择该装备适用的附魔；可选择是否允许互斥组合。": "仅选择该装备适用的附魔；可选择是否允许互斥组合。",
+      "点击下方附魔复选框，并可逐项覆盖等级。": "点击下方附魔复选框，并可逐项覆盖等级。",
+      "基岩版原版指令不支持超限附魔；自动采用正常最高等级。": "基岩版原版指令不支持超限附魔；自动采用正常最高等级。",
+      "该版本实际最多 255，已自动降为 255。": "该版本实际最多 255，已自动降为 255。",
+      "超出上限，输出将自动截断至 {cap}。": "超出上限，输出将自动截断至 {cap}。",
+      "当前版本可生成 1–{cap} 级，实际效果可能另有上限。": "当前版本可生成 1–{cap} 级，实际效果可能另有上限。",
+      "基岩版原版限制 ·": "基岩版原版限制 ·",
+      "旧版超限模式 ·": "旧版超限模式 ·",
+      "不输出伪造的 255 / 32767 级命令，也不生成无限耐久或命令改名。请逐件手持装备执行。": "不输出伪造的 255 / 32767 级命令，也不生成无限耐久或命令改名。请逐件手持装备执行。",
+      "支持最高 32767 级 NBT。部分高等级效果可能异常，请先备份世界。": "支持最高 32767 级 NBT。部分高等级效果可能异常，请先备份世界。",
+      "当前实际附魔上限 255。跨装备、互斥附魔可写入；不保证全部生效。": "当前实际附魔上限 255。跨装备、互斥附魔可写入；不保证全部生效。",
+      "显示 {count} 项。": "显示 {count} 项。",
+      "诅咒默认关闭，可在左侧开启。": "诅咒默认关闭，可在左侧开启。",
+      "已启用诅咒，请注意死亡消失和绑定效果。": "已启用诅咒，请注意死亡消失和绑定效果。",
+      "单项等级覆盖统一策略；改变等级策略时清除覆盖。": "单项等级覆盖统一策略；改变等级策略时清除覆盖。",
+      "种附魔": "种附魔",
+      "条指令": "条指令",
+      "{count} 条": "{count} 条",
+      "基岩版 /effect 目标 效果": "基岩版 /effect 目标 效果",
+      "Java /effect give 目标 效果": "Java /effect give 目标 效果",
+      "旧版 Java /effect 目标 效果": "旧版 Java /effect 目标 效果",
+      "支持 infinite 真正无限时长。": "支持 infinite 真正无限时长。",
+      "不支持 infinite；选择无限时自动使用 100 万秒。": "不支持 infinite；选择无限时自动使用 100 万秒。",
+      "该版本不支持 infinite，自动改为 100 万秒。": "该版本不支持 infinite，自动改为 100 万秒。",
+      "旧版 Java 的 128–255 amplifier 可能溢出或异常，请测试。": "旧版 Java 的 128–255 amplifier 可能溢出或异常，请测试。",
+      "已选择负面效果；高等级伤害可能导致角色立即死亡。": "已选择负面效果；高等级伤害可能导致角色立即死亡。",
+      "极高等级不保证更强效果，部分属性会封顶或难以控制。": "极高等级不保证更强效果，部分属性会封顶或难以控制。",
+      "瞬间治疗 / 伤害固定使用 1 秒，不承诺持续效果。": "瞬间治疗 / 伤害固定使用 1 秒，不承诺持续效果。",
+      "状态效果等级与装备附魔独立。请开启作弊或确保拥有指令权限。": "状态效果等级与装备附魔独立。请开启作弊或确保拥有指令权限。",
+      "已排除互斥附魔：{names}": "已排除互斥附魔：{names}",
+      "先执行 /give，把新装备拿在主手，再逐条执行 /enchant。每次只处理一件装备。": "先执行 /give，把新装备拿在主手，再逐条执行 /enchant。每次只处理一件装备。",
+      "长指令：建议使用命令方块（可去掉开头 /）或函数文件。": "长指令：建议使用命令方块（可去掉开头 /）或函数文件。",
+      "含跨装备附魔；可以写入，但不保证在此装备上触发。": "含跨装备附魔；可以写入，但不保证在此装备上触发。",
+      "附魔书可储存超限等级，但铁砧转移仍受原版规则限制。": "附魔书可储存超限等级，但铁砧转移仍受原版规则限制。",
+      "请不要把多个装备的命令一次执行：每组 /give 后必须手动切换到对应装备，且多目标选择器可能不适用。": "请不要把多个装备的命令一次执行：每组 /give 后必须手动切换到对应装备，且多目标选择器可能不适用。",
+      "开启作弊 / OP 后使用。函数文件已移除行首 /，需放入与版本匹配的数据包函数目录（1.12 使用旧函数目录）。复制全部为多行，不能直接一次性粘进聊天框。": "开启作弊 / OP 后使用。函数文件已移除行首 /，需放入与版本匹配的数据包函数目录（1.12 使用旧函数目录）。复制全部为多行，不能直接一次性粘进聊天框。",
+      "超原版等级可能导致严重卡顿、异常移动或大量掉落。请先备份世界。": "超原版等级可能导致严重卡顿、异常移动或大量掉落。请先备份世界。",
+      "启用自定义名称颜色": "启用自定义名称颜色",
+      "名称颜色（Java 1.16+）": "名称颜色（Java 1.16+）",
+      "可用 {item} 插入英文装备名。支持 Java 版。": "可用 {item} 插入英文装备名。支持 Java 版。"
+    }
+  }
+};
+
+</script>
+    <script>
+"use strict";
+const Forge = (() => {
+  function compare(a, b) {
+    const left = a.split(".").map(Number),
+      right = b.split(".").map(Number);
+    for (let i = 0; i < Math.max(left.length, right.length); i++) {
+      const delta = (left[i] || 0) - (right[i] || 0);
+      if (delta) return Math.sign(delta);
+    }
+    return 0;
+  }
+  const ge = (a, b) => compare(a, b) >= 0;
+  const syntax = (ed, v) =>
+    ed === "bedrock"
+      ? "bedrock"
+      : !ge(v, "1.13")
+        ? "numeric"
+        : !ge(v, "1.20.5")
+          ? "nbt"
+          : !ge(v, "1.21.5")
+            ? "wrapped"
+            : "flat";
+  const cap = (ed, v) =>
+    ed === "bedrock" ? null : ge(v, "1.17.1") ? 255 : 32767;
+  const infinite = (ed, v) => ge(v, ed === "java" ? "1.19.4" : "1.21.40");
+  const [types, MATS] = FORGE_DATA.items;
+  const TYPES = types.map(([id, name, since, group]) => ({
+    id,
+    name,
+    since,
+    group,
+  }));
+  const ENCH = FORGE_DATA.enchantments.map(
+    ([id, name, max, cat, kinds, since, num, bed]) => ({
+      id,
+      name,
+      max,
+      cat,
+      kinds: kinds.split(" "),
+      since,
+      num,
+      bed: bed ?? id,
+    }),
+  );
+  const BUFF = FORGE_DATA.effects.map(
+    ([
+      id,
+      name,
+      cat,
+      practical,
+      j = "1.8",
+      b = "1.20.0",
+      alias,
+      instant = false,
+    ]) => ({ id, name, cat, practical, j, b, alias: alias || id, instant }),
+  );
+  const GOD = new Set(FORGE_DATA.presets.effects.god);
+  const armor = ["helmet", "chestplate", "leggings", "boots"];
+  const tools = ["pickaxe", "axe", "shovel", "hoe"];
+  const isArmor = (k) => armor.includes(k) || k === "turtle_helmet";
+  const isDamage = (k) => !["stick", "enchanted_book"].includes(k);
+  const wearable = (k) => isArmor(k) || k === "elytra";
+  const bSince = {
+    "1.21.11": "1.21.130",
+    "1.21.9": "1.21.111",
+    1.21: "1.21.0",
+  };
+  const available = (since, ed, v) =>
+    ed === "java" ? ge(v, since) : ge(v, bSince[since] || "1.20.0");
+  const availableEnchant = (e, ed, v) =>
+    available(e.since, ed, v) &&
+    (ed === "bedrock"
+      ? e.bed !== "-"
+      : syntax(ed, v) !== "numeric" || Number.isInteger(e.num));
+  function applicable(e, k, ed, v) {
+    if (k === "enchanted_book") return ed === "java";
+    if (k === "stick") return false;
+    if (e.id === "vanishing_curse" && k === "carved_pumpkin") return true;
+    if (
+      k === "hoe" &&
+      ["efficiency", "silk_touch", "fortune"].includes(e.id) &&
+      ed === "java" &&
+      !ge(v, "1.16")
+    )
+      return false;
+    return (
+      e.kinds.includes(k) ||
+      (e.kinds.includes("armor") && isArmor(k)) ||
+      (e.kinds.includes("damageable") && isDamage(k)) ||
+      (e.kinds.includes("wearable") && wearable(k))
+    );
+  }
+  function ignoresConflicts(a, b, ed, v) {
+    const damage = [
+      "sharpness",
+      "smite",
+      "bane_of_arthropods",
+      "impaling",
+      "density",
+      "breach",
+    ];
+    if (damage.includes(a) && damage.includes(b)) return true;
+    const armorConflict = [
+      "protection",
+      "fire_protection",
+      "blast_protection",
+      "projectile_protection",
+    ];
+    if (armorConflict.includes(a) && armorConflict.includes(b)) {
+      // Java 1.14 through 1.14.2 permitted stacking the four protection enchantments.
+      return !(ed === "java" && ge(v, "1.14") && !ge(v, "1.14.3"));
+    }
+    if (
+      ["riptide", "loyalty", "channeling"].includes(a) &&
+      ["riptide", "loyalty", "channeling"].includes(b)
+    )
+      return a === "riptide" || b === "riptide";
+    if (
+      ed === "java" &&
+      !ge(v, "1.11.1") &&
+      [a, b].includes("infinity") &&
+      [a, b].includes("mending")
+    )
+      return false;
+    return [
+      ["depth_strider", "frost_walker"],
+      ["fortune", "silk_touch"],
+      ["infinity", "mending"],
+      ["multishot", "piercing"],
+    ].some((pair) => pair.includes(a) && pair.includes(b));
+  }
+  function safeBed(entries, k, ed = "bedrock", v = "26.70") {
+    const ordered = [...entries];
+    if (k === "mace")
+      ordered.sort((a, b) => +(b.id === "density") - +(a.id === "density"));
+    const out = [],
+      skipped = [];
+    for (const e of ordered)
+      (out.some((x) => ignoresConflicts(e.id, x.id, ed, v))
+        ? skipped
+        : out
+      ).push(e);
+    return { out, skipped };
+  }
+  return {
+    compare,
+    ge,
+    syntax,
+    cap,
+    infinite,
+    ENCH,
+    BUFF,
+    TYPES,
+    MATS,
+    GOD,
+    armor,
+    tools,
+    isDamage,
+    available,
+    availableEnchant,
+    applicable,
+    ignoresConflicts,
+    safeBed,
+  };
+})();
+
+</script>
+    <script>
+"use strict";
+Object.assign(
+  Forge,
+  (() => {
+    const { ge, cap, syntax, infinite, isDamage } = Forge;
+    const idOK = (v) => typeof v === "string" && /^[a-z][a-z0-9_]*$/.test(v);
+    const clamp = (value, min, max) =>
+      Number.isFinite(Number(value))
+        ? Math.max(min, Math.min(max, Math.trunc(Number(value))))
+        : min;
+    const snbt = (value) =>
+      '"' + String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+    function targetOK(target, ed, v, effect = false) {
+      if (
+        typeof target !== "string" ||
+        /[\s\u0000-\u001f\u007f-\u009f]/u.test(target)
+      )
+        return false;
+      if (target === "@s" && ed === "java" && !ge(v, "1.12")) return false;
+      if (ed === "bedrock" && !effect && ["@a", "@r"].includes(target))
+        return false;
+      return (
+        (effect ? /^@[apser]$/ : /^@[apsr]$/).test(target) ||
+        /^[A-Za-z0-9_]{1,16}$/.test(target)
+      );
+    }
+    const cleanName = (value) =>
+      String(value ?? "")
+        .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu, " ")
+        .slice(0, 256);
+    function javaCommand(
+      item,
+      entries,
+      v,
+      target,
+      amount = 1,
+      unbreakable = false,
+      name = "",
+      colored = false,
+      colorHex = "#002FA7",
+    ) {
+      if (!idOK(item.id) || !targetOK(target, "java", v))
+        throw new Error("Invalid item or target");
+      const f = syntax("java", v),
+        book = item.kind === "enchanted_book",
+        parts = [];
+      name = cleanName(name);
+      const rich = { text: name, italic: false };
+      if (colored)
+        rich.color = ge(v, "1.16")
+          ? /^#[0-9a-f]{6}$/i.test(colorHex)
+            ? colorHex
+            : "#002FA7"
+          : "blue";
+      const level = (e) => clamp(e.level, 1, cap("java", v));
+      const valid = entries.filter(
+        (e) => idOK(e.id) && (f !== "numeric" || Number.isSafeInteger(e.num)),
+      );
+      if (f === "flat" || f === "wrapped") {
+        const map =
+          "{" +
+          valid
+            .map((e) => snbt("minecraft:" + e.id) + ":" + level(e))
+            .join(",") +
+          "}";
+        if (valid.length)
+          parts.push(
+            "minecraft:" +
+              (book ? "stored_enchantments" : "enchantments") +
+              "=" +
+              (f === "flat" ? map : "{levels:" + map + "}"),
+          );
+        if (unbreakable && isDamage(item.kind))
+          parts.push("minecraft:unbreakable={}");
+        if (name)
+          parts.push(
+            "minecraft:custom_name=" +
+              (f === "flat"
+                ? "{text:" +
+                  snbt(name) +
+                  ",italic:false" +
+                  (colored ? ",color:" + snbt(rich.color) : "") +
+                  "}"
+                : snbt(JSON.stringify(rich))),
+          );
+      } else {
+        const list =
+          "[" +
+          valid
+            .map(
+              (e) =>
+                "{id:" +
+                (f === "numeric"
+                  ? e.num + "s"
+                  : snbt(
+                      "minecraft:" +
+                        (e.id === "sweeping_edge" ? "sweeping" : e.id),
+                    )) +
+                ",lvl:" +
+                level(e) +
+                "s}",
+            )
+            .join(",") +
+          "]";
+        if (valid.length)
+          parts.push(
+            (book
+              ? "StoredEnchantments"
+              : f === "numeric"
+                ? "ench"
+                : "Enchantments") +
+              ":" +
+              list,
+          );
+        if (unbreakable && isDamage(item.kind)) parts.push("Unbreakable:1b");
+        if (name)
+          parts.push(
+            "display:{Name:" +
+              snbt(
+                f === "numeric"
+                  ? (colored ? "§9" : "") + name
+                  : JSON.stringify(rich),
+              ) +
+              "}",
+          );
+      }
+      const base = "/give " + target + " minecraft:" + item.id;
+      const n = clamp(amount, 1, 64);
+      if (f === "numeric")
+        return (
+          base +
+          " " +
+          n +
+          " 0" +
+          (parts.length ? " {" + parts.join(",") + "}" : "")
+        );
+      return (
+        base +
+        (parts.length
+          ? f === "nbt"
+            ? "{" + parts.join(",") + "}"
+            : "[" + parts.join(",") + "]"
+          : "") +
+        " " +
+        n
+      );
+    }
+    function effectCommand(
+      ed,
+      v,
+      target,
+      action,
+      e,
+      level = 1,
+      duration = 1,
+      hide = false,
+    ) {
+      if (!targetOK(target, ed, v, true)) throw new Error("Invalid target");
+      const bed = ed === "bedrock",
+        old = !bed && !ge(v, "1.13");
+      if (action === "clearall")
+        return bed || old
+          ? "/effect " + target + " clear"
+          : "/effect clear " + target;
+      const id = e && (bed ? e.alias : e.id);
+      if (!idOK(id)) throw new Error("Invalid effect");
+      const key = (bed || old ? "" : "minecraft:") + id;
+      if (action === "clear") {
+        if (old || (bed && !infinite(ed, v)))
+          return "/effect " + target + " " + key + " 0";
+        return bed
+          ? "/effect " + target + " clear " + key
+          : "/effect clear " + target + " " + key;
+      }
+      const d = e.instant
+        ? 1
+        : duration === "infinite"
+          ? infinite(ed, v)
+            ? "infinite"
+            : 1000000
+          : clamp(duration, 1, 1000000);
+      return (
+        (bed || old ? "/effect " : "/effect give ") +
+        target +
+        " " +
+        key +
+        " " +
+        d +
+        " " +
+        (clamp(level, 1, 256) - 1) +
+        " " +
+        Boolean(hide)
+      );
+    }
+    const exportLines = (commands, fn = false) =>
+      commands.map((c) => (fn ? c.replace(/^\//, "") : c)).join("\n") +
+      (fn && commands.length ? "\n" : "");
+    return {
+      targetOK,
+      clamp,
+      javaCommand,
+      effectCommand,
+      cleanName,
+      exportLines,
+    };
+  })(),
+);
+
+</script>
+    <script>
+"use strict";
+const locales = FORGE_DATA.locales;
+function getPreference(key, fallback) {
+  try {
+    return localStorage.getItem("forge-" + key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+function savePreference(key, value) {
+  try {
+    localStorage.setItem("forge-" + key, value);
+  } catch {}
+}
+let forgeLanguage =
+  getPreference("language", "en-US") === "zh-CN" ? "zh-CN" : "en-US";
+const getLanguage = () => forgeLanguage;
+const english = (key) =>
+  Object.hasOwn(locales["en-US"], key) ? locales["en-US"][key] : key;
+function t(key, vars = {}) {
+  const value = forgeLanguage === "zh-CN" ? key : english(key.trim());
+  const text =
+    forgeLanguage === "zh-CN" ? value : key.replace(key.trim(), () => value);
+  return text.replace(/\{(\w+)\}/g, (m, k) =>
+    Object.hasOwn(vars, k) ? String(vars[k]) : m,
+  );
+}
+function catalogName(domain, entry) {
+  if (forgeLanguage !== "zh-CN" && domain === "enchantment") {
+    if (entry.id === "power") return "Power";
+    if (entry.id === "respiration") return "Respiration";
+  }
+  return t(entry.name);
+}
+const originals = new WeakMap();
+function translateStatic() {
+  document.documentElement.lang = forgeLanguage;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode());) {
+    if (node.parentElement?.closest("script,style,pre,code,[data-no-i18n]"))
+      continue;
+    const raw = originals.get(node) ?? node.nodeValue;
+    const key = raw.trim().replace(/\s+/g, " ");
+    if (!Object.hasOwn(locales["en-US"], key)) continue;
+    originals.set(node, raw);
+    node.nodeValue = raw.replace(raw.trim(), () => t(key));
+  }
+  for (const el of document.querySelectorAll("[placeholder],[aria-label]")) {
+    if (el.closest("[data-no-i18n]")) continue;
+    const attrs = originals.get(el) ?? {};
+    for (const k of ["placeholder", "aria-label"]) {
+      const value = attrs[k] ?? el.getAttribute(k);
+      if (!value || !Object.hasOwn(locales["en-US"], value)) continue;
+      attrs[k] = value;
+      el.setAttribute(k, t(value));
+    }
+    originals.set(el, attrs);
+  }
+}
+function setLanguage(value) {
+  forgeLanguage = value === "zh-CN" ? "zh-CN" : "en-US";
+  savePreference("language", forgeLanguage);
+  if (typeof document !== "undefined") translateStatic();
+}
+
+</script>
+    <script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const { java: JVERS, bedrock: BVERS } = FORGE_DATA.versions;
+const {
+  ENCH,
+  BUFF,
+  TYPES,
+  MATS,
+  armor,
+  tools,
+  ge,
+  available,
+  syntax,
+  cap,
+  applicable,
+  clamp,
+  safeBed,
+  javaCommand,
+  targetOK,
+  effectCommand,
+  ignoresConflicts,
+  availableEnchant,
+  exportLines,
+  isDamage,
+  infinite,
+} = Forge;
+const state = {
+  ed: "java",
+  mode: "all",
+  selected: new Set(),
+  overrides: new Map(),
+  outputs: [],
+  initialized: false,
+};
+function opts(el, arr, prefer) {
+  const previous = prefer ?? el.value;
+  el.replaceChildren(...arr.map(([v, n]) => new Option(n, v)));
+  if (arr.some((x) => x[0] === previous)) el.value = previous;
+  else if (arr.length) el.selectedIndex = 0;
+}
+function setSeg(id, val) {
+  for (const b of $(id).querySelectorAll("button")) {
+    b.classList.toggle("active", b.dataset.value === val);
+    b.setAttribute("aria-pressed", String(b.dataset.value === val));
+  }
+}
+function versions(prefer) {
+  opts(
+    $("version"),
+    (state.ed === "java" ? JVERS : BVERS).map((v, i) => [
+      v,
+      v + (i === 0 ? " · " + t("最新内置版本") : ""),
+    ]),
+    prefer,
+  );
+}
+function itemOptions(prefer) {
+  const v = $("version").value;
+  opts(
+    $("kind"),
+    TYPES.filter(
+      (t) =>
+        available(t.since, state.ed, v) &&
+        (state.ed === "java" || !["enchanted_book"].includes(t.id)),
+    ).map((item) => [item.id, t(item.name)]),
+    prefer,
+  );
+  matOptions();
+}
+function matOptions(prefer) {
+  const type = TYPES.find((item) => item.id === $("kind").value);
+  const v = $("version").value;
+  const allowed =
+    type.group === "armor"
+      ? [
+          "netherite",
+          "diamond",
+          "iron",
+          "copper",
+          "golden",
+          "leather",
+          "chainmail",
+        ]
+      : ["netherite", "diamond", "iron", "copper", "golden", "stone", "wooden"];
+  const list =
+    type.group === "fixed"
+      ? [["", t("固定材质")]]
+      : MATS.filter(
+          (m) => allowed.includes(m[0]) && available(m[2], state.ed, v),
+        ).map(([id, name]) => [id, t(name)]);
+  opts($("material"), list, prefer);
+  $("material").disabled = type.group === "fixed";
+}
+function items() {
+  let kind = $("kind").value,
+    mat = $("material").value;
+  const ks =
+    kind === "armor_set" ? armor : kind === "tool_set" ? tools : [kind];
+  return ks.map((k) => ({
+    kind: k,
+    id: mat ? mat + "_" + k : k,
+    name: [
+      MATS.find((m) => m[0] === mat)?.[1],
+      TYPES.find((t) => t.id === k).name,
+    ]
+      .filter(Boolean)
+      .map((n) => t(n))
+      .join(getLanguage() === "zh-CN" ? "" : " "),
+    rawName: [
+      MATS.find((m) => m[0] === mat)?.[1],
+      TYPES.find((t) => t.id === k).name,
+    ]
+      .filter(Boolean)
+      .map((n) => english(n))
+      .join(" "),
+  }));
+}
+function catalog() {
+  const v = $("version").value;
+  return ENCH.filter((e) => availableEnchant(e, state.ed, v));
+}
+function curseAllowed(e) {
+  return (
+    e.cat !== "curse" ||
+    $(e.id === "binding_curse" ? "binding" : "vanishing").checked
+  );
+}
+function candidates(k) {
+  const v = $("version").value;
+  return catalog().filter(
+    (e) =>
+      curseAllowed(e) &&
+      (!(state.ed === "bedrock" || state.mode === "applicable") ||
+        applicable(e, k, state.ed, v)) &&
+      (state.mode !== "custom" || state.selected.has(e.id)),
+  );
+}
+function getLevel(e) {
+  const max = cap(state.ed, $("version").value) ?? e.max;
+  const policy = $("level").value;
+  if (state.mode === "custom" && state.overrides.has(e.id))
+    return clamp(state.overrides.get(e.id), 1, max);
+  return policy === "normal" || state.ed === "bedrock"
+    ? e.max
+    : policy === "cap"
+      ? max
+      : clamp(policy === "custom" ? $("customLevel").value : policy, 1, max);
+}
+function generate() {
+  const v = $("version").value,
+    ed = state.ed;
+  const target = $("target").value.trim() || (ed === "java" ? "@p" : "@s");
+  const amount = clamp($("amount").value, 1, 64);
+  if (!targetOK(target, ed, v))
+    return { error: t("目标格式不支持，请检查游戏版本与目标。"), out: [] };
+  const out = items().map((item) => {
+    let es = candidates(item.kind);
+    const notes = [];
+    if (ed === "bedrock" || (!$("conflicts").checked && state.mode !== "all")) {
+      const selected = safeBed(es, item.kind, ed, v);
+      es = selected.out;
+      if (selected.skipped.length)
+        notes.push(
+          t("已排除互斥附魔：{names}", {
+            names: selected.skipped
+              .map((e) => catalogName("enchantment", e))
+              .join(", "),
+          }),
+        );
+    }
+    es = es.map((e) => ({ ...e, level: getLevel(e) }));
+    if (ed === "bedrock") {
+      if (es.length)
+        notes.push(
+          t(
+            "先执行 /give，把新装备拿在主手，再逐条执行 /enchant。每次只处理一件装备。",
+          ),
+        );
+      return {
+        item,
+        es,
+        notes,
+        commands: [
+          "/give " + target + " minecraft:" + item.id + " " + amount,
+          ...es.map((e) => "/enchant " + target + " " + e.bed + " " + e.level),
+        ],
+      };
+    }
+    const name = $("name").value.trim().replaceAll("{item}", item.rawName);
+    const cmd = javaCommand(
+      item,
+      es,
+      v,
+      target,
+      amount,
+      $("unbreakable").checked,
+      name,
+      $("colored").checked,
+      $("nameColor").value,
+    );
+    if (cmd.length > 256)
+      notes.push(t("长指令：建议使用命令方块（可去掉开头 /）或函数文件。"));
+    if (es.some((e) => !applicable(e, item.kind, ed, v)))
+      notes.push(t("含跨装备附魔；可以写入，但不保证在此装备上触发。"));
+    if (es.some((e) => e.level > e.max))
+      notes.push(
+        t("超原版等级可能导致严重卡顿、异常移动或大量掉落。请先备份世界。"),
+      );
+    if (item.kind === "enchanted_book")
+      notes.push(t("附魔书可储存超限等级，但铁砧转移仍受原版规则限制。"));
+    return { item, es, notes, commands: [cmd] };
+  });
+  return { out };
+}
+function selectedUnion() {
+  return new Set(items().flatMap((i) => candidates(i.kind).map((e) => e.id)));
+}
+function sync() {
+  let v = $("version").value,
+    ed = state.ed,
+    c = cap(ed, v),
+    f = syntax(ed, v);
+  setSeg("edition", ed);
+  setSeg("mode", state.mode);
+  $("capStat").textContent = c ?? "I–V";
+  $("syntaxHint").textContent = {
+    numeric: t("旧版 /give：数字 ID + ench NBT"),
+    nbt: t("经典 /give：Enchantments NBT"),
+    wrapped: t("组件语法：enchantments={levels:{…}}"),
+    flat: t("新组件语法：enchantments={…}"),
+    bedrock: t("分步 /give + /enchant · 正常附魔限制"),
+  }[f];
+  $("modeHint").textContent =
+    ed === "bedrock"
+      ? t("基岩版仅生成适用且互不冲突的附魔；自定义可手动挑选。")
+      : {
+          all: t("强制写入该版本全部原版附魔，跨装备与互斥附魔也可写入。"),
+          applicable: t("仅选择该装备适用的附魔；可选择是否允许互斥组合。"),
+          custom: t("点击下方附魔复选框，并可逐项覆盖等级。"),
+        }[state.mode];
+  $("level").disabled = ed === "bedrock";
+  $("customLevel").classList.toggle(
+    "hidden",
+    $("level").value !== "custom" || ed === "bedrock",
+  );
+  $("customLevel").max = c ?? 5;
+  $("levelHint").textContent =
+    ed === "bedrock"
+      ? t("基岩版原版指令不支持超限附魔；自动采用正常最高等级。")
+      : $("level").value === "32767" && c === 255
+        ? t("该版本实际最多 255，已自动降为 255。")
+        : $("level").value === "custom" && Number($("customLevel").value) > c
+          ? t("超出上限，输出将自动截断至 {cap}。", { cap: c })
+          : t("当前版本可生成 1–{cap} 级，实际效果可能另有上限。", { cap: c });
+  for (const id of ["unbreakable", "name", "colored"])
+    $(id).disabled =
+      ed === "bedrock" ||
+      (id === "unbreakable" && items().every((i) => !isDamage(i.kind)));
+  $("colored").disabled = ed === "bedrock";
+  $("nameColor").disabled =
+    ed === "bedrock" || !ge(v, "1.16") || !$("colored").checked;
+  $("conflicts").disabled = ed === "bedrock" || state.mode === "all";
+  $("saveFunction").disabled = ed === "bedrock" || !ge(v, "1.12");
+  $("notice").classList.toggle("warn", ed === "bedrock" || c === 32767);
+  $("notice").replaceChildren();
+  const b = document.createElement("b");
+  b.textContent =
+    ed === "bedrock"
+      ? t("基岩版原版限制 · ")
+      : c === 32767
+        ? t("旧版超限模式 · ")
+        : "Java " + v + " · ";
+  $("notice").append(
+    b,
+    ed === "bedrock"
+      ? t(
+          "不输出伪造的 255 / 32767 级命令，也不生成无限耐久或命令改名。请逐件手持装备执行。",
+        )
+      : c === 32767
+        ? t("支持最高 32767 级 NBT。部分高等级效果可能异常，请先备份世界。")
+        : t("当前实际附魔上限 255。跨装备、互斥附魔可写入；不保证全部生效。"),
+  );
+  renderEnch();
+  renderOutput();
+}
+function renderEnch() {
+  const ed = state.ed,
+    v = $("version").value,
+    its = items(),
+    u = selectedUnion(),
+    cat = catalog();
+  const q = $("search").value.trim().toLowerCase(),
+    filter = $("filter").value;
+  const list = cat.filter(
+    (e) =>
+      (filter === "all" || e.cat === filter) &&
+      (!q ||
+        e.name.includes(q) ||
+        english(e.name).toLowerCase().includes(q) ||
+        e.id.includes(q)),
+  );
+  $("enchCount").textContent = u.size + " / " + cat.length;
+  $("modeTag").textContent =
+    state.mode === "custom" ? t("可逐项编辑") : t("点击任意附魔切换自定义");
+  const focused = document.activeElement?.closest("#enchGrid")?.id;
+  $("enchGrid").replaceChildren();
+  for (const e of list) {
+    const permitted =
+      curseAllowed(e) &&
+      (ed === "java" || its.some((i) => applicable(e, i.kind, ed, v)));
+    const on = u.has(e.id),
+      row = document.createElement("div");
+    row.className =
+      "ench" + (on ? " on" : "") + (!permitted ? " disabled" : "");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.id = "enchant-" + e.id;
+    check.checked = on;
+    check.disabled = !permitted;
+    check.setAttribute("aria-label", catalogName("enchantment", e));
+    check.addEventListener("change", () => {
+      if (state.mode !== "custom") {
+        state.selected = new Set(u);
+        state.mode = "custom";
+      }
+      if (check.checked) state.selected.add(e.id);
+      else state.selected.delete(e.id);
+      sync();
+    });
+    const text = document.createElement("div");
+    text.className = "ename";
+    const strong = document.createElement("strong");
+    strong.textContent = catalogName("enchantment", e);
+    const small = document.createElement("small");
+    small.textContent = e.id;
+    small.title = e.id;
+    text.append(strong, small);
+    row.append(check, text);
+    if (on && state.mode === "custom" && ed === "java") {
+      const inp = document.createElement("input");
+      inp.id = "level-" + e.id;
+      inp.type = "number";
+      inp.min = "1";
+      inp.max = cap(ed, v);
+      inp.value = getLevel(e);
+      inp.title = t("{name}等级", { name: catalogName("enchantment", e) });
+      inp.setAttribute("aria-label", inp.title);
+      inp.addEventListener("change", () => {
+        state.overrides.set(e.id, clamp(inp.value, 1, cap(ed, v)));
+        sync();
+      });
+      row.append(inp);
+    } else {
+      const lv = document.createElement("span");
+      lv.className = "lv";
+      lv.textContent = on ? "Lv." + getLevel(e) : "—";
+      row.append(lv);
+    }
+    $("enchGrid").append(row);
+  }
+  if (!list.length) {
+    const e = document.createElement("div");
+    e.className = "empty";
+    e.textContent = t("没有符合条件的附魔");
+    $("enchGrid").append(e);
+  }
+  if (focused) $(focused)?.focus({ preventScroll: true });
+  $("enchHint").textContent =
+    t("显示 {count} 项。", { count: list.length }) +
+    (!$("binding").checked && !$("vanishing").checked
+      ? t("诅咒默认关闭，可在左侧开启。")
+      : t("已启用诅咒，请注意死亡消失和绑定效果。")) +
+    (state.mode === "custom" && ed === "java"
+      ? t(" 单项等级覆盖统一策略；改变等级策略时清除覆盖。")
+      : "");
+}
+function renderOutput() {
+  const result = generate();
+  state.outputs = result.out;
+  $("output").replaceChildren();
+  let out = result.out;
+  const unique = new Set(out.flatMap((o) => o.es.map((e) => e.id)));
+  $("countStat").textContent = unique.size;
+  $("itemStat").textContent = out.length;
+  $("copyAll").disabled = !out.length;
+  $("saveTxt").disabled = !out.length;
+  $("saveFunction").disabled =
+    !out.length || state.ed === "bedrock" || !ge($("version").value, "1.12");
+  if (result.error) {
+    const d = document.createElement("div");
+    d.className = "empty warntext";
+    d.textContent = result.error;
+    $("output").append(d);
+  }
+  for (const o of out) {
+    const box = document.createElement("article");
+    box.className = "out";
+    const head = document.createElement("div");
+    head.className = "outtop";
+    const meta = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = o.item.name;
+    const sub = document.createElement("small");
+    sub.textContent =
+      "minecraft:" +
+      o.item.id +
+      " · " +
+      o.es.length +
+      " " +
+      t("种附魔") +
+      " · " +
+      o.commands.length +
+      " " +
+      t("条指令");
+    meta.append(strong, sub);
+    const btn = document.createElement("button");
+    btn.className = "btn small";
+    btn.textContent = t("复制");
+    btn.onclick = () => copy(o.commands.join("\n"));
+    head.append(meta, btn);
+    const pre = document.createElement("pre");
+    pre.textContent = o.commands.join("\n");
+    box.append(head, pre);
+    if (o.notes.length) {
+      const note = document.createElement("div");
+      note.className = "outnote";
+      note.textContent = o.notes.join(" ");
+      box.append(note);
+    }
+    $("output").append(box);
+  }
+  $("outputHint").textContent =
+    state.ed === "bedrock"
+      ? t(
+          "请不要把多个装备的命令一次执行：每组 /give 后必须手动切换到对应装备，且多目标选择器可能不适用。",
+        )
+      : t(
+          "开启作弊 / OP 后使用。函数文件已移除行首 /，需放入与版本匹配的数据包函数目录（1.12 使用旧函数目录）。复制全部为多行，不能直接一次性粘进聊天框。",
+        );
+}
+let timer;
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => $("toast").classList.remove("show"), 2200);
+}
+async function copy(s) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(s);
+      toast("已复制指令");
+      return;
+    }
+  } catch {}
+  const t = document.createElement("textarea");
+  t.value = s;
+  t.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.append(t);
+  t.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {}
+  t.remove();
+  toast(ok ? t("已复制指令") : t("复制失败，请手动选择输出文本"));
+}
+function save(s, filename) {
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(
+    new Blob([s], { type: "text/plain;charset=utf-8" }),
+  );
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("已导出 {file}", { file: filename });
+}
+function allText(fn = false) {
+  return state.outputs
+    .map((o) =>
+      fn
+        ? exportLines(o.commands, true).trimEnd()
+        : state.ed === "bedrock"
+          ? "# " + o.item.name + "\n" + o.commands.join("\n")
+          : o.commands.join("\n"),
+    )
+    .join(fn ? "\n" : "\n\n");
+}
+function changeMode(m) {
+  if (m === "custom" && state.mode !== "custom")
+    state.selected = selectedUnion();
+  state.mode = m;
+  if (m !== "custom") state.overrides.clear();
+  sync();
+}
+$("edition").onclick = (e) => {
+  const m = e.target.closest("button")?.dataset.value;
+  if (!m || m === state.ed) return;
+  state.ed = m;
+  state.mode = m === "bedrock" ? "applicable" : "all";
+  state.selected.clear();
+  state.overrides.clear();
+  $("target").value = m === "bedrock" ? "@s" : "@p";
+  versions();
+  itemOptions();
+  sync();
+};
+$("mode").onclick = (e) => {
+  const m = e.target.closest("button")?.dataset.value;
+  if (m) changeMode(m);
+};
+$("version").onchange = () => {
+  itemOptions();
+  sync();
+};
+$("kind").onchange = () => {
+  matOptions();
+  sync();
+};
+$("material").onchange = sync;
+for (const id of ["target", "amount", "name", "nameColor", "customLevel"])
+  $(id).addEventListener("input", sync);
+for (const id of [
+  "binding",
+  "vanishing",
+  "conflicts",
+  "unbreakable",
+  "colored",
+])
+  $(id).onchange = sync;
+$("level").onchange = () => {
+  state.overrides.clear();
+  sync();
+};
+$("search").oninput = renderEnch;
+$("filter").onchange = renderEnch;
+$("selectAll").onclick = () => {
+  state.mode = "custom";
+  state.overrides.clear();
+  state.selected = new Set(
+    catalog()
+      .filter(
+        (e) =>
+          curseAllowed(e) &&
+          (state.ed === "java" ||
+            items().some((i) =>
+              applicable(e, i.kind, state.ed, $("version").value),
+            )),
+      )
+      .map((e) => e.id),
+  );
+  sync();
+};
+$("clearAll").onclick = () => {
+  state.mode = "custom";
+  state.selected.clear();
+  state.overrides.clear();
+  sync();
+};
+$("copyAll").onclick = () =>
+  copy(
+    state.ed === "bedrock" && state.outputs.length > 1
+      ? allText()
+      : state.outputs.flatMap((o) => o.commands).join("\n"),
+  );
+$("saveTxt").onclick = () =>
+  save(allText(), "enchant-forge-" + $("version").value + ".txt");
+$("saveFunction").onclick = () => {
+  if (state.ed === "java" && state.outputs.length)
+    save(allText(true) + "\n", "enchant_forge.mcfunction");
+};
+function reset() {
+  state.ed = "java";
+  state.mode = "all";
+  state.selected.clear();
+  state.overrides.clear();
+  versions(JVERS[0]);
+  itemOptions("sword");
+  matOptions("netherite");
+  $("amount").value = 1;
+  $("target").value = "@p";
+  $("level").value = "cap";
+  $("customLevel").value = 100;
+  $("binding").checked =
+    $("vanishing").checked =
+    $("conflicts").checked =
+      false;
+  $("unbreakable").checked = true;
+  $("colored").checked = true;
+  $("name").value = "";
+  $("nameColor").value = "#002fa7";
+  $("search").value = "";
+  $("filter").value = "all";
+  sync();
+}
+$("reset").onclick = reset;
+const bs = {
+  ed: "java",
+  action: "give",
+  selected: new Set(FORGE_DATA.presets.effects.god),
+  overrides: new Map(),
+  commands: [],
+  opened: false,
+};
+const bcat = () =>
+  BUFF.filter((e) => {
+    let v = bs.ed === "java" ? e.j : e.b;
+    return v !== "-" && ge($("buffVersion").value, v);
+  });
+function bVersions(prefer) {
+  opts(
+    $("buffVersion"),
+    (bs.ed === "java" ? JVERS : BVERS).map((v) => [v, v]),
+    prefer,
+  );
+}
+function bLevel(e) {
+  return bs.overrides.has(e.id)
+    ? clamp(bs.overrides.get(e.id), 1, 256)
+    : $("buffLevel").value === "practical"
+      ? e.practical
+      : clamp(
+          $("buffLevel").value === "custom"
+            ? $("buffCustomLevel").value
+            : $("buffLevel").value,
+          1,
+          256,
+        );
+}
+const bInfinite = () => infinite(bs.ed, $("buffVersion").value);
+function bDuration() {
+  const value = $("buffDuration").value;
+  return value === "custom" ? $("buffSeconds").value : value;
+}
+function bGenerate() {
+  const v = $("buffVersion").value,
+    target =
+      $("buffTarget").value.trim() ||
+      (bs.ed === "java" && !ge(v, "1.12") ? "@p" : "@s");
+  if (!targetOK(target, bs.ed, v, true))
+    return { error: t("目标格式不支持，请检查游戏版本与目标。"), commands: [] };
+  const command = (e) =>
+    effectCommand(
+      bs.ed,
+      v,
+      target,
+      bs.action,
+      e,
+      e ? bLevel(e) : 1,
+      bDuration(),
+      $("buffHide").checked,
+    );
+  return {
+    commands:
+      bs.action === "clearall"
+        ? [command()]
+        : bcat()
+            .filter((e) => bs.selected.has(e.id))
+            .map(command),
+  };
+}
+const catNames = { pos: "正面 Buff", neg: "负面 Debuff", neu: "中性效果" };
+function bRenderCatalog() {
+  let es = bcat(),
+    q = $("buffSearch").value.trim().toLowerCase(),
+    filter = $("buffFilter").value,
+    host = $("buffCatalog");
+  host.replaceChildren();
+  for (const cat of ["pos", "neg", "neu"]) {
+    let list = es.filter(
+      (e) =>
+        e.cat === cat &&
+        (filter === "all" || filter === cat) &&
+        (!q ||
+          e.name.includes(q) ||
+          english(e.name).toLowerCase().includes(q) ||
+          e.id.includes(q) ||
+          e.alias.includes(q)),
+    );
+    if (!list.length) continue;
+    let h = document.createElement("h3");
+    h.className = "buff-section-title buff-" + cat;
+    h.textContent = t(catNames[cat]) + " · " + list.length;
+    host.append(h);
+    let grid = document.createElement("div");
+    grid.className = "buff-grid";
+    for (const e of list) {
+      let row = document.createElement("div");
+      row.className = "buff-row" + (bs.selected.has(e.id) ? " chosen" : "");
+      let cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = bs.selected.has(e.id);
+      cb.id = "b-" + e.id;
+      cb.setAttribute("aria-label", catalogName("effect", e));
+      cb.onchange = () => {
+        cb.checked ? bs.selected.add(e.id) : bs.selected.delete(e.id);
+        row.classList.toggle("chosen", cb.checked);
+        bRenderOutput();
+      };
+      let lab = document.createElement("label");
+      lab.htmlFor = cb.id;
+      let strong = document.createElement("strong");
+      strong.textContent = catalogName("effect", e);
+      let sm = document.createElement("small");
+      sm.textContent =
+        (bs.ed === "bedrock" ? e.alias : e.id) +
+        (e.instant ? " · " + t("瞬时") : "");
+      lab.append(strong, sm);
+      let n = document.createElement("input");
+      n.type = "number";
+      n.min = 1;
+      n.max = 256;
+      n.value = bLevel(e);
+      n.setAttribute(
+        "aria-label",
+        t("{name}等级", { name: catalogName("effect", e) }),
+      );
+      n.onchange = () => {
+        let x = clamp(n.value, 1, 256);
+        n.value = x;
+        bs.overrides.set(e.id, x);
+        bRenderOutput();
+      };
+      row.append(cb, lab, n);
+      grid.append(row);
+    }
+    host.append(grid);
+  }
+  if (!host.children.length) {
+    let empty = document.createElement("p");
+    empty.className = "hint";
+    empty.textContent = t("没有匹配的状态效果。");
+    host.append(empty);
+  }
+}
+function bRenderOutput() {
+  let r = bGenerate(),
+    es = bcat(),
+    chosen = es.filter((e) => bs.selected.has(e.id)),
+    host = $("buffOutput");
+  bs.commands = r.commands;
+  host.replaceChildren();
+  $("buffCount").textContent = chosen.length + " / " + es.length;
+  $("buffOutCount").textContent = t("{count} 条", {
+    count: bs.commands.length,
+  });
+  if (!$("buffView").hidden) {
+    $("countStat").textContent = chosen.length;
+    $("itemStat").textContent = bs.commands.length;
+  }
+  $("buffCopy").disabled = $("buffTxt").disabled = !bs.commands.length;
+  $("buffFn").disabled =
+    !bs.commands.length ||
+    (bs.ed === "java" && !ge($("buffVersion").value, "1.12"));
+  for (const cmd of bs.commands) {
+    let row = document.createElement("div");
+    row.className = "buff-command";
+    let c = document.createElement("code");
+    c.textContent = cmd;
+    let b = document.createElement("button");
+    b.className = "btn small";
+    b.textContent = t("复制");
+    b.onclick = () => copy(cmd);
+    row.append(c, b);
+    host.append(row);
+  }
+  if (!bs.commands.length) {
+    let p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = t("选择状态效果后生成指令。");
+    host.append(p);
+  }
+  let warnings = [];
+  if (r.error) warnings.push(r.error);
+  if (
+    bs.action === "give" &&
+    $("buffDuration").value === "infinite" &&
+    !bInfinite()
+  )
+    warnings.push(t("该版本不支持 infinite，自动改为 100 万秒。"));
+  if (
+    bs.action === "give" &&
+    chosen.some((e) => bLevel(e) > 127) &&
+    bs.ed === "java" &&
+    !ge($("buffVersion").value, "1.20.5")
+  )
+    warnings.push(t("旧版 Java 的 128–255 amplifier 可能溢出或异常，请测试。"));
+  if (bs.action === "give" && chosen.some((e) => e.cat === "neg"))
+    warnings.push(t("已选择负面效果；高等级伤害可能导致角色立即死亡。"));
+  if (bs.action === "give" && chosen.some((e) => bLevel(e) > 20))
+    warnings.push(t("极高等级不保证更强效果，部分属性会封顶或难以控制。"));
+  if (bs.action === "give" && chosen.some((e) => e.instant))
+    warnings.push(t("瞬间治疗 / 伤害固定使用 1 秒，不承诺持续效果。"));
+  $("buffNotice").textContent =
+    warnings.join(" ") ||
+    t("状态效果等级与装备附魔独立。请开启作弊或确保拥有指令权限。");
+}
+function bSync() {
+  setSeg("buffEdition", bs.ed);
+  setSeg("buffAction", bs.action);
+  $("buffSyntax").textContent =
+    bs.ed === "bedrock"
+      ? t("基岩版 /effect 目标 效果")
+      : ge($("buffVersion").value, "1.13")
+        ? t("Java /effect give 目标 效果")
+        : t("旧版 Java /effect 目标 效果");
+  $("buffDurationHint").textContent = bInfinite()
+    ? t("支持 infinite 真正无限时长。")
+    : t("不支持 infinite；选择无限时自动使用 100 万秒。");
+  $("buffCustomLevel").hidden = $("buffLevel").value !== "custom";
+  $("buffSeconds").hidden = $("buffDuration").value !== "custom";
+  bRenderCatalog();
+  bRenderOutput();
+}
+function bPreset(p) {
+  const preset = FORGE_DATA.presets.effects[p];
+  if (p === "clear") {
+    bs.action = "clearall";
+    bSync();
+    return;
+  }
+  bs.action = "give";
+  $("buffLevel").value = "practical";
+  $("buffDuration").value =
+    p === "prank" ? "30" : preset && p !== "god" ? "600" : "infinite";
+  bs.selected = new Set(
+    bcat()
+      .filter(
+        (e) =>
+          p === "all" ||
+          preset?.includes(e.id) ||
+          (p === "positive" && e.cat === "pos") ||
+          (p === "negative" && e.cat === "neg") ||
+          (p === "neutral" && e.cat === "neu"),
+      )
+      .map((e) => e.id),
+  );
+  bs.overrides.clear();
+  if (p === "god") {
+    $("buffLevel").value = "practical";
+    $("buffDuration").value = "infinite";
+    bs.action = "give";
+  }
+  bSync();
+}
+function bReset(ed = "java", ver) {
+  bs.ed = ed;
+  bs.action = "give";
+  bs.overrides.clear();
+  bVersions(ver || (ed === "java" ? JVERS[0] : BVERS[0]));
+  $("buffTarget").value =
+    ed === "java" && !ge($("buffVersion").value, "1.12") ? "@p" : "@s";
+  $("buffLevel").value = "practical";
+  $("buffDuration").value = "infinite";
+  $("buffHide").checked = true;
+  $("buffCustomLevel").value = 10;
+  $("buffSeconds").value = 120;
+  $("buffSearch").value = "";
+  $("buffFilter").value = "all";
+  bPreset("god");
+}
+$("buffReset").onclick = () => bReset(bs.ed, $("buffVersion").value);
+$("buffEdition").onclick = (e) => {
+  let ed = e.target.closest("button")?.dataset.value;
+  if (ed && ed !== bs.ed) {
+    bs.ed = ed;
+    bVersions(ed === "java" ? JVERS[0] : BVERS[0]);
+    $("buffTarget").value = "@s";
+    bSync();
+  }
+};
+$("buffVersion").onchange = () => {
+  if (
+    bs.ed === "java" &&
+    !ge($("buffVersion").value, "1.12") &&
+    $("buffTarget").value === "@s"
+  )
+    $("buffTarget").value = "@p";
+  bSync();
+};
+$("buffAction").onclick = (e) => {
+  let a = e.target.closest("button")?.dataset.value;
+  if (a) {
+    bs.action = a;
+    bSync();
+  }
+};
+for (const el of document.querySelectorAll("[data-preset]"))
+  el.onclick = () => bPreset(el.dataset.preset);
+$("buffLevel").onchange = () => {
+  bs.overrides.clear();
+  bSync();
+};
+$("buffCustomLevel").oninput = () => {
+  bs.overrides.clear();
+  bSync();
+};
+$("buffDuration").onchange = bSync;
+for (const id of ["buffTarget", "buffSeconds", "buffHide"])
+  $(id).oninput = bRenderOutput;
+$("buffSearch").oninput = bRenderCatalog;
+$("buffFilter").onchange = bRenderCatalog;
+$("buffCopy").onclick = () => copy(bs.commands.join("\n"));
+$("buffTxt").onclick = () =>
+  save(bs.commands.join("\n"), "buff-forge-" + $("buffVersion").value + ".txt");
+$("buffFn").onclick = () =>
+  save(exportLines(bs.commands, true), "buff_forge.mcfunction");
+function forgeTab(buff) {
+  $("enchantView").hidden = buff;
+  $("buffView").hidden = !buff;
+  for (const [id, active] of [
+    ["tabEnchant", !buff],
+    ["tabBuff", buff],
+  ]) {
+    $(id).classList.toggle("active", active);
+    $(id).setAttribute("aria-pressed", String(active));
+  }
+  if (buff && !bs.opened) {
+    bs.opened = true;
+    bReset(state.ed, $("version").value);
+  }
+  const labels = document.querySelectorAll(".hero-stat .stat span");
+  [
+    t("指令等级上限"),
+    buff ? t("选中状态效果") : t("输出附魔 / 并集"),
+    buff ? t("生成指令数") : t("生成装备数"),
+  ].forEach((x, i) => (labels[i].textContent = x));
+  if (buff) {
+    $("capStat").textContent = "256";
+    bRenderOutput();
+  } else sync();
+}
+$("tabEnchant").onclick = () => forgeTab(false);
+$("tabBuff").onclick = () => forgeTab(true);
+
+const gearPresetLabels = {
+  creator: "创世神装备",
+  extreme: "全附魔极限装备",
+  survival: "生存辅助",
+  pvp: "PVP 战斗",
+  mining: "高效采矿",
+  diving: "水下探索",
+};
+function populateGearPresets() {
+  opts($("gearPreset"), [
+    ["", t("选择预设")],
+    ...Object.entries(gearPresetLabels).map(([id, n]) => [id, t(n)]),
+  ]);
+}
+$("gearPreset").onchange = () => {
+  const config = FORGE_DATA.presets.gear[$("gearPreset").value];
+  if (!config) return;
+  itemOptions(config.kind);
+  state.mode =
+    state.ed === "bedrock" && config.mode === "all"
+      ? "applicable"
+      : config.mode;
+  state.selected = new Set(config.selected || []);
+  state.overrides.clear();
+  $("level").value = config.level;
+  $("conflicts").checked = config.conflicts;
+  $("unbreakable").checked = config.level === "cap";
+  $("binding").checked = $("vanishing").checked = false;
+  sync();
+};
+function applyTheme(light) {
+  document.body.classList.toggle("light", light);
+  $("theme").setAttribute("aria-pressed", String(light));
+  $("theme").textContent = t(light ? "☾ 切换主题" : "☼ 切换主题");
+}
+$("theme").onclick = () => {
+  const light = !document.body.classList.contains("light");
+  savePreference("theme", light ? "light" : "dark");
+  applyTheme(light);
+};
+function refreshLanguage() {
+  $("language").textContent =
+    getLanguage() === "zh-CN" ? "English" : "简体中文";
+  applyTheme(getPreference("theme", "dark") === "light");
+  versions();
+  const material = $("material").value;
+  itemOptions();
+  matOptions(material);
+  bVersions();
+  populateGearPresets();
+  sync();
+  bSync();
+  forgeTab(!$("buffView").hidden);
+}
+$("language").onclick = () => {
+  setLanguage(getLanguage() === "zh-CN" ? "en-US" : "zh-CN");
+  refreshLanguage();
+};
+translateStatic();
+reset();
+bReset();
+refreshLanguage();
+
+</script>
+    
+  </body>
+</html>
