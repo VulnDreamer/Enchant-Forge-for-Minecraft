@@ -21,16 +21,69 @@ const {
   ignoresConflicts,
   availableEnchant,
   exportLines,
+  countSuffix,
+  formatLines,
   isDamage,
   infinite,
 } = Forge;
+const savedEdition = () =>
+  getPreference("confirmed-edition", "java") === "bedrock" ? "bedrock" : "java";
+const preferredVersion = (ed) => {
+  const versions = ed === "java" ? JVERS : BVERS;
+  const saved = getPreference("confirmed-version-" + ed, "");
+  return versions.includes(saved) ? saved : versions[0];
+};
+const confirmed = new Set();
+for (const ed of ["java", "bedrock"]) {
+  const valid = ed === "java" ? JVERS : BVERS;
+  for (const v of getPreference("confirmed-versions-" + ed, "").split(","))
+    if (valid.includes(v)) confirmed.add(ed + ":" + v);
+}
+function confirmVersion(ed, v) {
+  if (!(ed === "java" ? JVERS : BVERS).includes(v)) return;
+  confirmed.add(ed + ":" + v);
+  savePreference("confirmed-edition", ed);
+  savePreference("confirmed-version-" + ed, v);
+  savePreference("confirmed-versions-" + ed,
+    [...confirmed].filter((key) => key.startsWith(ed + ":"))
+      .map((key) => key.split(":")[1]).join(","));
+}
+const confirmPrompt = "请核对游戏内的实际版本并确认，之后才会生成指令。";
+function renderConfirmation(ed, v, buttonId, statusId) {
+  const ok = confirmed.has(ed + ":" + v);
+  $(buttonId).hidden = ok;
+  $(statusId).textContent = ok
+    ? t("已确认：{edition} {version}", { edition: t(ed === "java" ? "Java 版" : "基岩版"), version: v })
+    : t(confirmPrompt);
+  return ok;
+}
+function selectOutputMode(id, supportsFunction) {
+  const el = $(id);
+  el.options[2].disabled = !supportsFunction;
+  if (!supportsFunction && el.value === "function") el.value = "block";
+  return el.value;
+}
+function outputMetrics(id, lines, mode, ed, version) {
+  const max = lines.reduce((n, line) => Math.max(n, line.length), 0);
+  const messages = lines.length
+    ? [t("最长一行：{length} 字符（{count} 条指令）。", { length: max, count: lines.length })]
+    : [];
+  const over = mode === "chat" && max > 256;
+  if (over) messages.push(t(ed === "java" && version === "1.20.1"
+    ? "超过 Java 1.20.1 聊天框的 256 字符限制（含 /）；请使用命令方块或函数。"
+    : "超过 256 字符；聊天框限制因版本、客户端和模组而异。建议用命令方块或函数，不要裁切。"));
+  if (mode === "block" && lines.length > 1)
+    messages.push(t("命令方块每个只运行一行。多行指令请分开放置或使用函数。"));
+  $(id).classList.toggle("warntext", over);
+  $(id).textContent = messages.join(" ");
+}
 const state = {
-  ed: "java",
+  ed: savedEdition(),
   mode: "all",
   selected: new Set(),
   overrides: new Map(),
   outputs: [],
-  initialized: false,
+  outputText: "",
 };
 function opts(el, arr, prefer) {
   const previous = prefer ?? el.value;
@@ -181,7 +234,7 @@ function generate() {
         es,
         notes,
         commands: [
-          "/give " + target + " minecraft:" + item.id + " " + amount,
+          "/give " + target + " minecraft:" + item.id + countSuffix(amount),
           ...es.map((e) => "/enchant " + target + " " + e.bed + " " + e.level),
         ],
       };
@@ -198,8 +251,6 @@ function generate() {
       $("colored").checked,
       $("nameColor").value,
     );
-    if (cmd.length > 256)
-      notes.push(t("长指令：建议使用命令方块（可去掉开头 /）或函数文件。"));
     if (es.some((e) => !applicable(e, item.kind, ed, v)))
       notes.push(t("含跨装备附魔；可以写入，但不保证在此装备上触发。"));
     if (es.some((e) => e.level > e.max))
@@ -375,8 +426,15 @@ function renderEnch() {
       : "");
 }
 function renderOutput() {
-  const result = generate();
+  const v = $("version").value, ed = state.ed;
+  const ok = renderConfirmation(ed, v, "confirmVersion", "versionStatus");
+  const canFunction = ed === "java" && ge(v, "1.12");
+  const mode = selectOutputMode("outputMode", canFunction);
+  const result = ok ? generate() : { out: [] };
   state.outputs = result.out;
+  const lines = state.outputs.flatMap((o) => o.commands);
+  state.outputText = formatLines(lines, mode);
+  outputMetrics("outputMetrics", lines.map((c) => formatLines([c], mode)), mode, ed, v);
   $("output").replaceChildren();
   let out = result.out;
   const unique = new Set(out.flatMap((o) => o.es.map((e) => e.id)));
@@ -385,7 +443,7 @@ function renderOutput() {
   $("copyAll").disabled = !out.length;
   $("saveTxt").disabled = !out.length;
   $("saveFunction").disabled =
-    !out.length || state.ed === "bedrock" || !ge($("version").value, "1.12");
+    !out.length || !canFunction;
   if (result.error) {
     const d = document.createElement("div");
     d.className = "empty warntext";
@@ -416,10 +474,11 @@ function renderOutput() {
     const btn = document.createElement("button");
     btn.className = "btn small";
     btn.textContent = t("复制");
-    btn.onclick = () => copy(o.commands.join("\n"));
+    const text = formatLines(o.commands, mode);
+    btn.onclick = () => copy(text);
     head.append(meta, btn);
     const pre = document.createElement("pre");
-    pre.textContent = o.commands.join("\n");
+    pre.textContent = text;
     box.append(head, pre);
     if (o.notes.length) {
       const note = document.createElement("div");
@@ -435,7 +494,7 @@ function renderOutput() {
           "请不要把多个装备的命令一次执行：每组 /give 后必须手动切换到对应装备，且多目标选择器可能不适用。",
         )
       : t(
-          "开启作弊 / OP 后使用。函数文件已移除行首 /，需放入与版本匹配的数据包函数目录（1.12 使用旧函数目录）。复制全部为多行，不能直接一次性粘进聊天框。",
+          "开启作弊或确保拥有指令权限。聊天框每次只粘贴一行；函数须放入与版本匹配的数据包内。",
         );
 }
 let timer;
@@ -449,20 +508,22 @@ async function copy(s) {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(s);
-      toast("已复制指令");
+      toast(t("已复制指令"));
       return;
     }
   } catch {}
-  const t = document.createElement("textarea");
-  t.value = s;
-  t.style.cssText = "position:fixed;left:-9999px;top:0";
-  document.body.append(t);
-  t.select();
+  const field = document.createElement("textarea");
+  const focused = document.activeElement;
+  field.value = s;
+  field.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.append(field);
+  field.select();
   let ok = false;
   try {
     ok = document.execCommand("copy");
   } catch {}
-  t.remove();
+  field.remove();
+  focused?.focus({ preventScroll: true });
   toast(ok ? t("已复制指令") : t("复制失败，请手动选择输出文本"));
 }
 function save(s, filename) {
@@ -474,18 +535,7 @@ function save(s, filename) {
   a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast("已导出 {file}", { file: filename });
-}
-function allText(fn = false) {
-  return state.outputs
-    .map((o) =>
-      fn
-        ? exportLines(o.commands, true).trimEnd()
-        : state.ed === "bedrock"
-          ? "# " + o.item.name + "\n" + o.commands.join("\n")
-          : o.commands.join("\n"),
-    )
-    .join(fn ? "\n" : "\n\n");
+  toast(t("已导出 {file}", { file: filename }));
 }
 function changeMode(m) {
   if (m === "custom" && state.mode !== "custom")
@@ -502,7 +552,7 @@ $("edition").onclick = (e) => {
   state.selected.clear();
   state.overrides.clear();
   $("target").value = m === "bedrock" ? "@s" : "@p";
-  versions();
+  versions(preferredVersion(m));
   itemOptions();
   sync();
 };
@@ -558,28 +608,29 @@ $("clearAll").onclick = () => {
   state.overrides.clear();
   sync();
 };
-$("copyAll").onclick = () =>
-  copy(
-    state.ed === "bedrock" && state.outputs.length > 1
-      ? allText()
-      : state.outputs.flatMap((o) => o.commands).join("\n"),
-  );
+$("confirmVersion").onclick = () => {
+  confirmVersion(state.ed, $("version").value);
+  sync();
+  bRenderOutput();
+  $("version").focus();
+};
+$("outputMode").onchange = renderOutput;
+$("copyAll").onclick = () => copy(state.outputText);
 $("saveTxt").onclick = () =>
-  save(allText(), "enchant-forge-" + $("version").value + ".txt");
+  save(state.outputText, "enchant-forge-" + $("version").value + ".txt");
 $("saveFunction").onclick = () => {
-  if (state.ed === "java" && state.outputs.length)
-    save(allText(true) + "\n", "enchant_forge.mcfunction");
+  if (!$("saveFunction").disabled)
+    save(exportLines(state.outputs.flatMap((o) => o.commands), true), "enchant_forge.mcfunction");
 };
 function reset() {
-  state.ed = "java";
-  state.mode = "all";
+  state.mode = state.ed === "bedrock" ? "applicable" : "all";
   state.selected.clear();
   state.overrides.clear();
-  versions(JVERS[0]);
+  versions(preferredVersion(state.ed));
   itemOptions("sword");
   matOptions("netherite");
   $("amount").value = 1;
-  $("target").value = "@p";
+  $("target").value = state.ed === "bedrock" ? "@s" : "@p";
   $("level").value = "cap";
   $("customLevel").value = 100;
   $("binding").checked =
@@ -601,6 +652,7 @@ const bs = {
   selected: new Set(FORGE_DATA.presets.effects.god),
   overrides: new Map(),
   commands: [],
+  outputText: "",
   opened: false,
 };
 const bcat = () =>
@@ -735,11 +787,18 @@ function bRenderCatalog() {
   }
 }
 function bRenderOutput() {
-  let r = bGenerate(),
+  const v = $("buffVersion").value;
+  const ok = renderConfirmation(bs.ed, v, "buffConfirmVersion", "buffVersionStatus");
+  const canFunction = bs.ed === "bedrock" || ge(v, "1.12");
+  const mode = selectOutputMode("buffOutputMode", canFunction);
+  let r = ok ? bGenerate() : { commands: [] },
     es = bcat(),
     chosen = es.filter((e) => bs.selected.has(e.id)),
     host = $("buffOutput");
   bs.commands = r.commands;
+  const formatted = bs.commands.map((c) => formatLines([c], mode));
+  bs.outputText = formatted.join("\n");
+  outputMetrics("buffOutputMetrics", formatted, mode, bs.ed, v);
   host.replaceChildren();
   $("buffCount").textContent = chosen.length + " / " + es.length;
   $("buffOutCount").textContent = t("{count} 条", {
@@ -751,9 +810,8 @@ function bRenderOutput() {
   }
   $("buffCopy").disabled = $("buffTxt").disabled = !bs.commands.length;
   $("buffFn").disabled =
-    !bs.commands.length ||
-    (bs.ed === "java" && !ge($("buffVersion").value, "1.12"));
-  for (const cmd of bs.commands) {
+    !bs.commands.length || !canFunction;
+  for (const cmd of formatted) {
     let row = document.createElement("div");
     row.className = "buff-command";
     let c = document.createElement("code");
@@ -768,7 +826,7 @@ function bRenderOutput() {
   if (!bs.commands.length) {
     let p = document.createElement("p");
     p.className = "hint";
-    p.textContent = t("选择状态效果后生成指令。");
+    p.textContent = t(ok ? "选择状态效果后生成指令。" : confirmPrompt);
     host.append(p);
   }
   let warnings = [];
@@ -848,7 +906,7 @@ function bReset(ed = "java", ver) {
   bs.ed = ed;
   bs.action = "give";
   bs.overrides.clear();
-  bVersions(ver || (ed === "java" ? JVERS[0] : BVERS[0]));
+  bVersions(ver || preferredVersion(ed));
   $("buffTarget").value =
     ed === "java" && !ge($("buffVersion").value, "1.12") ? "@p" : "@s";
   $("buffLevel").value = "practical";
@@ -865,7 +923,7 @@ $("buffEdition").onclick = (e) => {
   let ed = e.target.closest("button")?.dataset.value;
   if (ed && ed !== bs.ed) {
     bs.ed = ed;
-    bVersions(ed === "java" ? JVERS[0] : BVERS[0]);
+    bVersions(preferredVersion(ed));
     $("buffTarget").value = "@s";
     bSync();
   }
@@ -901,11 +959,20 @@ for (const id of ["buffTarget", "buffSeconds", "buffHide"])
   $(id).oninput = bRenderOutput;
 $("buffSearch").oninput = bRenderCatalog;
 $("buffFilter").onchange = bRenderCatalog;
-$("buffCopy").onclick = () => copy(bs.commands.join("\n"));
+$("buffConfirmVersion").onclick = () => {
+  confirmVersion(bs.ed, $("buffVersion").value);
+  bRenderOutput();
+  renderOutput();
+  $("buffVersion").focus();
+};
+$("buffOutputMode").onchange = bRenderOutput;
+$("buffCopy").onclick = () => copy(bs.outputText);
 $("buffTxt").onclick = () =>
-  save(bs.commands.join("\n"), "buff-forge-" + $("buffVersion").value + ".txt");
-$("buffFn").onclick = () =>
-  save(exportLines(bs.commands, true), "buff_forge.mcfunction");
+  save(bs.outputText, "buff-forge-" + $("buffVersion").value + ".txt");
+$("buffFn").onclick = () => {
+  if (!$("buffFn").disabled)
+    save(exportLines(bs.commands, true), "buff_forge.mcfunction");
+};
 function forgeTab(buff) {
   $("enchantView").hidden = buff;
   $("buffView").hidden = !buff;

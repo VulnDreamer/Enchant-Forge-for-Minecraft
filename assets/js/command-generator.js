@@ -126,7 +126,7 @@ Object.assign(
       }
       const base = "/give " + target + " minecraft:" + item.id;
       const n = clamp(amount, 1, 64);
-      if (f === "numeric")
+      if (f === "numeric" && (parts.length || n !== 1))
         return (
           base +
           " " +
@@ -141,8 +141,7 @@ Object.assign(
             ? "{" + parts.join(",") + "}"
             : "[" + parts.join(",") + "]"
           : "") +
-        " " +
-        n
+        countSuffix(n)
       );
     }
     function effectCommand(
@@ -192,8 +191,13 @@ Object.assign(
         Boolean(hide)
       );
     }
+    function countSuffix(n) {
+      return n === 1 ? "" : " " + n;
+    }
+    const formatLines = (commands, mode = "chat") =>
+      commands.map((c) => (mode === "chat" ? c : c.replace(/^\//u, ""))).join("\n");
     const exportLines = (commands, fn = false) =>
-      commands.map((c) => (fn ? c.replace(/^\//, "") : c)).join("\n") +
+      formatLines(commands, fn ? "function" : "chat") +
       (fn && commands.length ? "\n" : "");
     return {
       targetOK,
@@ -201,6 +205,8 @@ Object.assign(
       javaCommand,
       effectCommand,
       cleanName,
+      countSuffix,
+      formatLines,
       exportLines,
     };
   })(),
