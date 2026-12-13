@@ -11,6 +11,7 @@ const {
   ge,
   available,
   syntax,
+  chatInputLimit,
   cap,
   applicable,
   clamp,
@@ -63,18 +64,26 @@ function selectOutputMode(id, supportsFunction) {
   if (!supportsFunction && el.value === "function") el.value = "block";
   return el.value;
 }
-function outputMetrics(id, lines, mode, ed, version) {
+function outputMetrics(id, lines, mode, ed, version, target) {
   const max = lines.reduce((n, line) => Math.max(n, line.length), 0);
   const messages = lines.length
-    ? [t("最长一行：{length} 字符（{count} 条指令）。", { length: max, count: lines.length })]
+    ? [t(lines.length === 1 ? "指令长度：{length} 字符。" : "最长一行：{length} 字符（{count} 条指令）。",
+      { length: max, count: lines.length })]
     : [];
-  const over = mode === "chat" && max > 256;
-  if (over) messages.push(t(ed === "java" && version === "1.20.1"
-    ? "超过 Java 1.20.1 聊天框的 256 字符限制（含 /）；请使用命令方块或函数。"
-    : "超过 256 字符；聊天框限制因版本、客户端和模组而异。建议用命令方块或函数，不要裁切。"));
+  const limit = chatInputLimit(ed, version);
+  const over = mode === "chat" && max > (limit ?? 256);
+  if (over) messages.push(limit
+    ? t(ge(version, "1.12")
+      ? "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。"
+      : "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。", { version, limit })
+    : t("超过 256 字符；聊天框限制因版本、客户端和模组而异。建议用命令方块或函数，不要裁切。"));
   if (mode === "block" && lines.length > 1)
     messages.push(t("命令方块每个只运行一行。多行指令请分开放置或使用函数。"));
-  $(id).classList.toggle("warntext", over);
+  const needsExecutor = lines.length > 0 && target === "@s" && mode !== "chat";
+  if (needsExecutor) messages.push(t(mode === "block"
+    ? "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。"
+    : "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。"));
+  $(id).classList.toggle("warntext", over || needsExecutor);
   $(id).textContent = messages.join(" ");
 }
 const state = {
@@ -434,7 +443,7 @@ function renderOutput() {
   state.outputs = result.out;
   const lines = state.outputs.flatMap((o) => o.commands);
   state.outputText = formatLines(lines, mode);
-  outputMetrics("outputMetrics", lines.map((c) => formatLines([c], mode)), mode, ed, v);
+  outputMetrics("outputMetrics", lines.map((c) => formatLines([c], mode)), mode, ed, v, $("target").value.trim() || (ed === "java" ? "@p" : "@s"));
   $("output").replaceChildren();
   let out = result.out;
   const unique = new Set(out.flatMap((o) => o.es.map((e) => e.id)));
@@ -798,7 +807,7 @@ function bRenderOutput() {
   bs.commands = r.commands;
   const formatted = bs.commands.map((c) => formatLines([c], mode));
   bs.outputText = formatted.join("\n");
-  outputMetrics("buffOutputMetrics", formatted, mode, bs.ed, v);
+  outputMetrics("buffOutputMetrics", formatted, mode, bs.ed, v, $("buffTarget").value.trim() || (bs.ed === "java" && !ge(v, "1.12") ? "@p" : "@s"));
   host.replaceChildren();
   $("buffCount").textContent = chosen.length + " / " + es.length;
   $("buffOutCount").textContent = t("{count} 条", {

@@ -20,6 +20,8 @@ const Forge = (() => {
           : !ge(v, "1.21.5")
             ? "wrapped"
             : "flat";
+  const chatInputLimit = (ed, v) =>
+    ed === "java" ? (ge(v, "1.11") ? 256 : 100) : null;
   const cap = (ed, v) =>
     ed === "bedrock" ? null : ge(v, "1.17.1") ? 255 : 32767;
   const infinite = (ed, v) => ge(v, ed === "java" ? "1.19.4" : "1.21.40");
@@ -146,6 +148,7 @@ const Forge = (() => {
     compare,
     ge,
     syntax,
+    chatInputLimit,
     cap,
     infinite,
     ENCH,
