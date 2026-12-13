@@ -797,3 +797,23 @@ body.light .switch input:checked:before {
     font-size: 11px;
   }
 }
+
+/* Spacing utilities (moved from inline styles so CSP needs no unsafe-inline) */
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mb-12 {
+  margin-bottom: 12px;
+}
+.filter-select {
+  width: auto;
+  max-width: 145px;
+}
+.clipboard-field {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}

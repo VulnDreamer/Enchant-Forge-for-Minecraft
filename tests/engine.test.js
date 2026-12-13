@@ -268,3 +268,11 @@ test("vanilla Java chat-input thresholds are versioned; Bedrock is advisory", ()
   for (const v of ["1.11", "1.12.2", "1.20.1", "1.20.5", "1.21.5", "26.4"]) assert.equal(F.chatInputLimit("java", v), 256);
   assert.equal(F.chatInputLimit("bedrock", "26.70"), null);
 });
+
+test("custom name truncation is code-point safe at the 256 boundary", () => {
+  const name = "a".repeat(255) + "\u{1F600}" + "tail";
+  const command = F.javaCommand(sword, [], "1.21.5", "@p", 1, false, name);
+  assert.ok(command.includes("a".repeat(255) + "\u{1F600}"));
+  assert.doesNotMatch(command, /tail/);
+  assert.doesNotMatch(command, /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u);
+});
