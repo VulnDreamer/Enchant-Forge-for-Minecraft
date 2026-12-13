@@ -524,7 +524,7 @@ async function copy(s) {
   const field = document.createElement("textarea");
   const focused = document.activeElement;
   field.value = s;
-  field.style.cssText = "position:fixed;left:-9999px;top:0";
+  field.className = "clipboard-field";
   document.body.append(field);
   field.select();
   let ok = false;

@@ -1,6 +1,6 @@
 "use strict";
 const PREFIX = "enchant-forge:" + self.registration.scope + ":";
-const CURRENT = PREFIX + "b4d38b56d55347e2";
+const CURRENT = PREFIX + "a541ace372f9cd32";
 const staticPaths = [
   "./",
   "./index.html",
@@ -22,9 +22,11 @@ self.addEventListener("install", (event) => {
     caches
       .open(CURRENT)
       .then((cache) =>
-        cache.addAll(
-          staticPaths.map((url) => new Request(url, { cache: "reload" })),
-        ),
+        cache
+          .addAll(
+            staticPaths.map((url) => new Request(url, { cache: "reload" })),
+          )
+          .then(() => self.skipWaiting()),
       ),
   );
 });

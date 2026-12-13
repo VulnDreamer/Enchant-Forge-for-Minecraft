@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Service worker now activates updates immediately (`skipWaiting` + `clients.claim`), and the cache revision hash covers `manifest.json` and the PNG icons.
+- Pinned all GitHub Actions to full commit SHAs; `upload-pages-artifact` updated to v4.
+- Moved inline styles into CSS so the CSP no longer needs `style-src 'unsafe-inline'`.
+- Custom-name truncation is now code-point safe at the 256-character boundary, with a regression test.
+- Removed the optional jsdom DOM smoke test (unpinned external dependency; Chromium harness covers it).
+
 ## v1.2.2
 
 - Use the vanilla Java version-specific chat limit (100 before 1.11, 256 since 1.11) without truncating output. Bedrock retains advisory wording.

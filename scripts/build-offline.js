@@ -35,12 +35,18 @@ const assetPaths = [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)]
 const sw = read("sw.js");
 const cacheRevision = /const\s+CURRENT\s*=\s*PREFIX\s*\+\s*["'][^"']+["']\s*;/;
 if (!cacheRevision.test(sw)) throw new Error("Missing service worker revision marker");
-const hash = createHash("sha256")
-  .update(
-    html +
-      assetPaths.map(read).join("\n") +
-      sw.replace(cacheRevision, "const CURRENT=PREFIX;"),
-  )
+const hashFiles = [
+  ...new Set([
+    ...assetPaths,
+    "manifest.json",
+    "assets/icons/icon-192.png",
+    "assets/icons/icon-512.png",
+  ]),
+];
+const hasher = createHash("sha256").update(html);
+for (const p of hashFiles) hasher.update(fs.readFileSync(path.join(root, p)));
+const hash = hasher
+  .update(sw.replace(cacheRevision, "const CURRENT=PREFIX;"))
   .digest("hex")
   .slice(0, 16);
 write(

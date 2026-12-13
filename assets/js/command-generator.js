@@ -25,9 +25,14 @@ Object.assign(
       );
     }
     const cleanName = (value) =>
-      String(value ?? "")
-        .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu, " ")
-        .slice(0, 256);
+      [
+        ...String(value ?? "").replace(
+          /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu,
+          " ",
+        ),
+      ]
+        .slice(0, 256)
+        .join("");
     function javaCommand(
       item,
       entries,

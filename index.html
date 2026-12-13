@@ -7,7 +7,7 @@
     <title>Enchant Forge · White Dragon Lab</title>
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="theme-color" content="#002FA7" />
     <meta
@@ -162,8 +162,7 @@
                   value="100"
                   min="1"
                   max="255"
-                  class="hidden"
-                  style="margin-top: 8px"
+                  class="hidden mt-8"
                 />
                 <p class="hint" id="levelHint"></p>
               </div>
@@ -177,7 +176,7 @@
                   id="unbreakable"
                   checked
               /></label>
-              <div class="field" style="margin-top: 16px">
+              <div class="field mt-16">
                 <label for="name">自定义名称（可留空）</label
                 ><input
                   type="text"
@@ -207,16 +206,15 @@
                 <span class="status" id="modeTag"></span>
               </div>
               <div class="body">
-                <div class="toolbar" style="margin-bottom: 12px">
+                <div class="toolbar mb-12">
                   <input
                     id="search"
                     type="search"
                     placeholder="搜索中文 / 英文 ID"
                     aria-label="搜索附魔"
                   /><select
-                    class="select"
+                    class="select filter-select"
                     id="filter"
-                    style="width: auto; max-width: 145px"
                     aria-label="筛选类别"
                   >
                     <option value="all">所有类别</option>
@@ -303,7 +301,7 @@
                   min="1"
                   max="256"
                   value="10"
-                  style="margin-top: 8px"
+                  class="mt-8"
                   hidden
                 />
                 <p class="hint">
@@ -326,7 +324,7 @@
                   min="1"
                   max="1000000"
                   value="120"
-                  style="margin-top: 8px"
+                  class="mt-8"
                   hidden
                 />
                 <p class="hint" id="buffDurationHint"></p>
@@ -411,7 +409,7 @@
                 <span class="buff-counter" id="buffOutCount"></span>
               </div>
               <div class="body">
-                <div class="buff-action" style="margin-bottom: 12px">
+                <div class="buff-action mb-12">
                   <button class="btn primary" id="buffCopy">复制全部</button
                   ><button class="btn" id="buffTxt">TXT</button
                   ><button class="btn" id="buffFn">MCFUNCTION</button>

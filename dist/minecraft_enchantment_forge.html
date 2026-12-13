@@ -813,6 +813,26 @@ body.light .switch input:checked:before {
   }
 }
 
+/* Spacing utilities (moved from inline styles so CSP needs no unsafe-inline) */
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mb-12 {
+  margin-bottom: 12px;
+}
+.filter-select {
+  width: auto;
+  max-width: 145px;
+}
+.clipboard-field {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+
 </style>
     <style>
 /* White Dragon Lab palette. Tints support contrast, not decoration. */
@@ -1098,8 +1118,7 @@ input[type="color"] {
                   value="100"
                   min="1"
                   max="255"
-                  class="hidden"
-                  style="margin-top: 8px"
+                  class="hidden mt-8"
                 />
                 <p class="hint" id="levelHint"></p>
               </div>
@@ -1113,7 +1132,7 @@ input[type="color"] {
                   id="unbreakable"
                   checked
               /></label>
-              <div class="field" style="margin-top: 16px">
+              <div class="field mt-16">
                 <label for="name">自定义名称（可留空）</label
                 ><input
                   type="text"
@@ -1143,16 +1162,15 @@ input[type="color"] {
                 <span class="status" id="modeTag"></span>
               </div>
               <div class="body">
-                <div class="toolbar" style="margin-bottom: 12px">
+                <div class="toolbar mb-12">
                   <input
                     id="search"
                     type="search"
                     placeholder="搜索中文 / 英文 ID"
                     aria-label="搜索附魔"
                   /><select
-                    class="select"
+                    class="select filter-select"
                     id="filter"
-                    style="width: auto; max-width: 145px"
                     aria-label="筛选类别"
                   >
                     <option value="all">所有类别</option>
@@ -1239,7 +1257,7 @@ input[type="color"] {
                   min="1"
                   max="256"
                   value="10"
-                  style="margin-top: 8px"
+                  class="mt-8"
                   hidden
                 />
                 <p class="hint">
@@ -1262,7 +1280,7 @@ input[type="color"] {
                   min="1"
                   max="1000000"
                   value="120"
-                  style="margin-top: 8px"
+                  class="mt-8"
                   hidden
                 />
                 <p class="hint" id="buffDurationHint"></p>
@@ -1347,7 +1365,7 @@ input[type="color"] {
                 <span class="buff-counter" id="buffOutCount"></span>
               </div>
               <div class="body">
-                <div class="buff-action" style="margin-bottom: 12px">
+                <div class="buff-action mb-12">
                   <button class="btn primary" id="buffCopy">复制全部</button
                   ><button class="btn" id="buffTxt">TXT</button
                   ><button class="btn" id="buffFn">MCFUNCTION</button>
@@ -3317,9 +3335,14 @@ Object.assign(
       );
     }
     const cleanName = (value) =>
-      String(value ?? "")
-        .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu, " ")
-        .slice(0, 256);
+      [
+        ...String(value ?? "").replace(
+          /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu,
+          " ",
+        ),
+      ]
+        .slice(0, 256)
+        .join("");
     function javaCommand(
       item,
       entries,
@@ -4099,7 +4122,7 @@ async function copy(s) {
   const field = document.createElement("textarea");
   const focused = document.activeElement;
   field.value = s;
-  field.style.cssText = "position:fixed;left:-9999px;top:0";
+  field.className = "clipboard-field";
   document.body.append(field);
   field.select();
   let ok = false;

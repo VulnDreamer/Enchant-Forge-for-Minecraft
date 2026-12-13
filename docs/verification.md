@@ -1,6 +1,14 @@
 # Verification status
 
-This report summarizes v1.2.0, tagged at `e9b8b0bca2a49b4942ff6e21564b7d6ac29b881c`. Browser and parser checks do not establish in-game behavior.
+## Current status (v1.2.2 plus unreleased audit fixes)
+
+- **Node unit tests: 14 passed** (`npm test`), including a code-point-safe custom-name truncation regression test. The reproducible-build test regenerates the standalone HTML, service worker and data bundle and asserts they match the committed artifacts.
+- **Chromium:** covered by the CI browser harness (`npm run test:browser`); see the v1.2.2 cross-version audit section below for the 89-entry generation sweep.
+- The optional jsdom DOM smoke test was removed: it depended on an unpinned external jsdom install and duplicated coverage the Chromium harness already provides.
+
+## Historical report: v1.2.0
+
+The table below summarizes v1.2.0, tagged at `e9b8b0bca2a49b4942ff6e21564b7d6ac29b881c`. Browser and parser checks do not establish in-game behavior.
 
 | Level | Status |
 | --- | --- |
@@ -12,12 +20,6 @@ This report summarizes v1.2.0, tagged at `e9b8b0bca2a49b4942ff6e21564b7d6ac29b88
 | GitHub Actions, Pages, Release | **Passed.** [Pages deployment](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/actions/runs/49096605370), [online workbench](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/), and [Release](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.0) verified. The downloaded standalone HTML SHA-256 matches the build: `959f950b22805cdff21074140688b50b778edcfa77abe4c8dbed7d2e410481b1`. |
 
 Independent engine validation: 20 item-parser cases across Java 1.20.5 and 1.21.5; 15 full-command parser cases in Java 26.4; additional official engine reports and a legacy clamping probe in 1.17 and 1.17.1. Bedrock evidence is documentary only.
-
-To repeat the optional DOM smoke test, provide a local path to a development install of jsdom 27:
-
-```sh
-FORGE_JSDOM=/path/to/node_modules/jsdom node tests/dom-smoke.cjs
-```
 
 To run Chromium and produce actual screenshots (Chromium path varies by OS):
 
@@ -33,7 +35,7 @@ Follow-up priorities: verify representative commands in a real test world; add B
 - **Vanilla 1.20.1 parser:** Full original v1.1 command accepted with and without count 1; a 256-character truncation rejected. This does not identify the cause of the reported Forge behavior. See [reproduction and field report](compatibility.md).
 - **Original v1.1 browser audit:** Tested on HTTP and file URLs, including copy and TXT byte equality, and the function-file transformation. The tested sample contained no hidden characters.
 - **Forge:** The compatibility document records the user's observations in their own integrated game world. No fresh run of the patched release in that Forge modpack is claimed.
-- **Patched browser harness:** Chromium passed version gating and persistence, all three output modes, TXT and function downloads, offline service worker, and standalone file loading. Its clipboard adapter test compares the actual text supplied at the clipboard API boundary. The DOM smoke suite also passed.
+- **Patched browser harness:** Chromium passed version gating and persistence, all three output modes, TXT and function downloads, offline service worker, and standalone file loading. Its clipboard adapter test compares the actual text supplied at the clipboard API boundary. The DOM smoke suite (since removed; see current status above) also passed at the time.
 
 ## v1.2.2 cross-version audit
 
