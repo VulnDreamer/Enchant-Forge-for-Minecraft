@@ -8,7 +8,7 @@
 - Omit a count of 1 where the command grammar permits it. Retain positional count/data placeholders where legacy syntax requires them.
 
 ### Compatibility notes
-- Document a user-reported Java 1.20.1 Forge/Java 17 integrated-host test with **龙之冒险：新征程 v2.4a**. The report covers enchantment levels 37 and 255, `Unbreakable`, and the difference between short and long command trials. It does not establish why the long command behaved differently, or a general restriction on a slash or an explicit count of 1.
+- Document a user-reported Java 1.20.1 Forge/Java 17 integrated-host test with **龙之冒险：新征程 v2.4a**. The report covers 37 non-curse enchantments at level 255, `Unbreakable`, and the difference between short and long command trials. It does not establish why the long command behaved differently, or a general restriction on a slash or an explicit count of 1.
 
 ## v1.2.0
 
