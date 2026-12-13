@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.2.3 — 2026-12-13
 
 - Service worker now activates updates immediately (`skipWaiting` + `clients.claim`), and the cache revision hash covers `manifest.json` and the PNG icons.
 - Pinned all GitHub Actions to full commit SHAs; `upload-pages-artifact` updated to v4.
