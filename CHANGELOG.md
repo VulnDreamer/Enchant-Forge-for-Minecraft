@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.1
+
+### Changed
+- Confirm the Minecraft edition and version on first use, then remember the selection locally when browser storage is available.
+- Format output for chat, command blocks, or MCFUNCTION, and show command length. Chat includes a leading slash; command-block and function output do not.
+- Omit a count of 1 where the command grammar permits it. Retain positional count/data placeholders where legacy syntax requires them.
+
+### Compatibility notes
+- Document a user-reported Java 1.20.1 Forge/Java 17 integrated-host test with **龙之冒险：新征程 v2.4a**. The report covers enchantment levels 37 and 255, `Unbreakable`, and the difference between short and long command trials. It does not establish why the long command behaved differently, or a general restriction on a slash or an explicit count of 1.
+
 ## v1.2.0
 
 ### Added

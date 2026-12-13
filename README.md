@@ -9,21 +9,21 @@ A lightweight, offline, cross-version Minecraft enchantment and status effect co
 
 **Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.**
 
-[Open online](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [Download offline HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/download/v1.2.0/minecraft_enchantment_forge.html) · [Release notes](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.0)
+[Open online](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [Download offline HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/download/v1.2.1/minecraft_enchantment_forge.html) · [Release notes](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.1)
 
 ## Quick start
 
-1. Select the **exact edition and game or server version**. Start with ordinary vanilla levels and a backed-up or test world.
+1. Confirm the **exact edition and game or server version** on first use. The selection is remembered locally when storage is available. Start with ordinary vanilla levels and a backed-up or test world.
 2. Choose a single item, four-piece armor/tool kit, or preset. Pick all, only applicable, or custom enchantments. Curse of Binding and Curse of Vanishing are independent.
 3. Switch to **Status effects** for buffs, debuffs, per-effect overrides, hiding particles, duration, and clearing. Level II means amplifier 1, not 2.
-4. Copy one line or download TXT or MCFUNCTION when supported. Function files omit the leading slash and require a compatible data or behavior pack. They are not complete packs.
+4. Choose **Chat** (with a leading slash), **Command block**, or **MCFUNCTION** (both without a leading slash). Copy a line or download TXT or MCFUNCTION where supported. Look at the length hint before pasting a long command. Function output needs a compatible data or behavior pack; the export is not a complete pack.
 
 Cheats or operator permissions are required. `@s` means the executing entity; it may not point to a player when used from a console or command block.
 
 **Java 1.21.5 example:**
 
 ```mcfunction
-/give @p minecraft:diamond_sword[minecraft:enchantments={"minecraft:sharpness":5}] 1
+/give @p minecraft:diamond_sword[minecraft:enchantments={"minecraft:sharpness":5}]
 ```
 
 **Bedrock example:** hold the intended sword first, then run:
@@ -32,7 +32,7 @@ Cheats or operator permissions are required. `@s` means the executing entity; it
 /enchant @s sharpness 5
 ```
 
-Vanilla Bedrock cannot inject arbitrary enchantment levels, item names or unbreakability via these commands. Its equipment output is a manual, held-item workflow: issue one `/give` group, hold the new item, then run that group's `/enchant` lines. Do not run multiple groups as one function. Java can write some inapplicable or incompatible enchantments without making them work. Extreme levels can cause severe lag, abnormal movement or large drops. See the [version matrix](docs/compatibility.md).
+Vanilla Bedrock cannot inject arbitrary enchantment levels, item names or unbreakability via these commands. Its equipment output is a manual, held-item workflow: issue one `/give` group, hold the new item, then run that group's `/enchant` lines. Do not run multiple groups as one function. Java can write some inapplicable or incompatible enchantments without making them work. Extreme levels can cause severe lag, abnormal movement or large drops. See the [version matrix](docs/compatibility.md), including the user-reported Java 1.20.1 Forge test and what it did not establish.
 
 ## Use offline
 
