@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.2
+
+- Use the vanilla Java version-specific chat limit (100 before 1.11, 256 since 1.11) without truncating output. Bedrock retains advisory wording.
+- Warn that an unqualified command block cannot target a player with `@s`; functions depend on the executor. The selected target is not silently rewritten.
+- Record the official command-format boundaries and cross-version audit scope.
+
 ## v1.2.1
 
 ### Changed

@@ -9,7 +9,7 @@
 
 **本项目不是 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。**
 
-[在线使用](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [下载离线 HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/download/v1.2.1/minecraft_enchantment_forge.html) · [发布说明](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.1)
+[在线使用](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [下载离线 HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/latest/download/minecraft_enchantment_forge.html) · [发布说明](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/latest)
 
 ## 快速上手
 
