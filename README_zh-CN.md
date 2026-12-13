@@ -9,7 +9,7 @@
 
 **本项目不是 Minecraft 官方产品，未经 Mojang 或 Microsoft 批准，与二者无关联。**
 
-<!-- 发布后填写已核验的 Pages 与 Release 链接。 -->
+[在线使用](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [下载离线 HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/download/v1.2.0/minecraft_enchantment_forge.html) · [发布说明](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.0)
 
 ## 快速上手
 
@@ -57,3 +57,9 @@ python3 -m http.server 8000
 - **[ChatGPT](https://chatgpt.com/)**：协助代码重构、兼容性研究、测试及文档。
 
 [贡献指南](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [更新日志](CHANGELOG.md) · [MIT 协议](LICENSE) · [Minecraft 使用指南](https://www.minecraft.net/en-us/usage-guidelines)
+
+## 实际界面截图
+
+[桌面端附魔工作台](docs/screenshots/desktop.png) · [移动端工作台](docs/screenshots/mobile.png)
+
+![桌面端附魔工作台](docs/screenshots/desktop.png)

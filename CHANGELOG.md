@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.2.0 release candidate
+## v1.2.0
 
 ### Added
 - English-first UI, Simplified Chinese, locally saved theme/language, original icons, presets and independent curse toggles.
