@@ -26,3 +26,11 @@ CHROMIUM_BIN=google-chrome FORGE_SCREENSHOTS=1 npm run test:browser
 ```
 
 Follow-up priorities: verify representative commands in a real test world; add Bedrock held-item and effect edge cases; expand historical catalog evidence; verify installation and update on iOS/Safari and an Android browser.
+
+## v1.2.1 patch
+
+- **Node:** 12 tests, including an exact-output 1,432-character Java 1.20.1 regression (37 non-curse enchants, all at 255, plus Unbreakable), count handling in representative Java syntaxes, and output format checks.
+- **Vanilla 1.20.1 parser:** Full original v1.1 command accepted with and without count 1; a 256-character truncation rejected. This does not identify the cause of the reported Forge behavior. See [reproduction and field report](compatibility.md).
+- **Original v1.1 browser audit:** Tested on HTTP and file URLs, including copy and TXT byte equality, and the function-file transformation. The tested sample contained no hidden characters.
+- **Forge:** The compatibility document records the user's observations in their own integrated game world. No fresh run of the patched release in that Forge modpack is claimed.
+- **Patched browser harness:** Chromium passed version gating and persistence, all three output modes, TXT and function downloads, offline service worker, and standalone file loading. Its clipboard adapter test compares the actual text supplied at the clipboard API boundary. The DOM smoke suite also passed.
