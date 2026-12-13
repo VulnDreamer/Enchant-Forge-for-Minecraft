@@ -18,6 +18,26 @@
 - The Java picker uses release entries only from the Mojang launcher manifest. The Bedrock picker is a curated set of reference releases, not every patch. Inventory slot choice, actual execution permissions, and Bedrock combat/effect behavior are not automatically validated.
 - Catalog milestones: Java copper gear 1.21.9 / Bedrock 1.21.111; spears, Lunge and Breath of the Nautilus Java 1.21.11 / Bedrock 1.21.130. Other entries include the declared introductory versions in the catalogs.
 
+## Output format and length
+
+| Destination | Leading slash | Notes |
+| --- | --- | --- |
+| In-game chat | Yes | Chat can impose a length limit. A long command may need a command block or a function instead. |
+| Command block | No | This is the tool’s output convention, not a claim that every command-block UI rejects a slash. |
+| MCFUNCTION | No | Requires a compatible data or behavior pack and permissions. Function exports do not create a complete pack. |
+
+Where the count is optional, a single item does not need an explicit `1`. Java 1.8–1.12.2 NBT commands retain the positional count and data fields before their NBT payload. A length indication is advisory: interface limits, mods, and the game or server version can affect where a command fits.
+
+## User-reported game trial: Java 1.20.1 Forge
+
+Environment: Java Edition 1.20.1, Forge, Java 17, **龙之冒险：新征程 v2.4a**, integrated host. These are the user’s observations, not results from the project’s automated tests:
+
+- Inline-NBT tests succeeded at enchantment levels **37** and **255**. The user also confirmed `Unbreakable` in that environment.
+- A short command succeeded with an explicit item count of `1`.
+- After a long command did not work as entered, the user reported success with a form that omitted **both** the leading slash and trailing count of `1`.
+
+The long-command comparison changed two factors together. It does not isolate the cause, establish a length limit for this pack, or show that Forge generally rejects either the slash or an explicit count. It also does not establish that every enchantment works at its stored level. To investigate, compare identical commands in the same input surface, changing one factor at a time and recording the exact error and character count.
+
 ## References
 
 - [Mojang Java release manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
@@ -32,3 +52,10 @@
 - [Bedrock 1.21.40](https://feedback.minecraft.net/hc/en-us/articles/31222183227149-Minecraft-Bedrock-Edition-1-21-40-Bundles-of-Bravery) and [Bedrock 26.70](https://feedback.minecraft.net/hc/en-us/articles/50315932701837-Minecraft-Bedrock-Edition-26-70-Changelog)
 - Microsoft Learn: [Bedrock enchant](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/enchant), [Bedrock effect](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/effect)
 - Supplemental history: [enchantments](https://minecraft.wiki/w/Enchanting), [effect](https://minecraft.wiki/w/Commands/effect)
+
+#### Independent Java 1.20.1 reproduction
+
+- In the original standalone v1.1, the default-name helmet case produced 1,434 ASCII characters including the slash and count. Chromium (local HTTP and `file://`) returned identical command bytes from the display, card copy, Copy All and TXT; MCFUNCTION removed the slash and added a final LF. No hidden characters were observed in this fixture.
+- Using the official vanilla 1.20.1 full command parser, both the complete original line with explicit count 1 and the complete line without that count parsed. The first 256 characters alone failed inside the NBT compound. The generated vanilla command report marks the item argument as executable without the optional count.
+- The checksum-verified official 1.20.1 client sets the chat input maximum to 256 UTF-16 code units (including the slash) and the command block editor to 32,500. Independently inspected vanilla 1.20.5, 1.21.5 and 26.4 clients also set chat input to 256. This is a client input limit, not a universal protocol limit, and mods may change it. See the [official version manifest](https://piston-meta.mojang.com/mc/game/version_manifest_v2.json) for the client, mappings and server metadata.
+- This establishes a reproducible vanilla failure mode, not the cause of the specific Forge failure. For the 1,432-character v1.2.1 chat form, choose **Command block** to get the entire slash-free command, or use a version-matched function. Do not split a single NBT command across lines.

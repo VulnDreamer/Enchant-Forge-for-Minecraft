@@ -226,3 +226,39 @@ test("reproducible offline output, no external scripts or styles", () => {
   );
   assert.match(before[0], /const FORGE_DATA = /);
 });
+
+test("Java 1.20.1: all 37 non-curse enchantments with level 255 and Unbreakable", () => {
+  const v = "1.20.1";
+  const helmet = { id: "netherite_helmet", kind: "helmet" };
+  const expectedIds =
+    "protection fire_protection blast_protection projectile_protection feather_falling respiration aqua_affinity thorns depth_strider frost_walker soul_speed swift_sneak sharpness smite bane_of_arthropods knockback fire_aspect looting sweeping efficiency silk_touch fortune luck_of_the_sea lure power punch flame infinity multishot piercing quick_charge loyalty impaling riptide channeling unbreaking mending".split(" ");
+  const entries = F.ENCH.filter((e) => e.cat !== "curse" && F.availableEnchant(e, "java", v))
+    .map((e) => ({ ...e, level: 255 }));
+  const list = expectedIds.map((id) => '{id:"minecraft:' + id + '",lvl:255s}').join(",");
+  const expected = '/give @p minecraft:netherite_helmet{Enchantments:[' + list + '],Unbreakable:1b}';
+  const command = F.javaCommand(helmet, entries, v, "@p", 1, true);
+  assert.equal(entries.length, 37);
+  assert.equal(command, expected);
+  assert.equal(command.length, 1432);
+  assert.equal(F.javaCommand(helmet, entries, v, "@p", 2, true), expected + " 2");
+  assert.doesNotMatch(command, /[^\x20-\x7e]/u);
+  assert.equal(F.formatLines([command], "chat"), expected);
+  assert.equal(F.formatLines([command], "block"), expected.slice(1));
+  assert.equal(F.formatLines([command, command], "function"), [expected.slice(1), expected.slice(1)].join("\n"));
+  assert.equal(F.exportLines([command], true), expected.slice(1) + "\n");
+});
+
+test("give count omission across Java grammar versions and Bedrock numeric suffix", () => {
+  for (const version of ["1.13", "1.20.1", "1.20.5", "1.21.4", "1.21.5", "26.4"]) {
+    const base = "/give @p minecraft:diamond_sword";
+    assert.equal(F.javaCommand(sword, [], version, "@p", 1), base);
+    assert.equal(F.javaCommand(sword, [], version, "@p", 2), base + " 2");
+    const tagged = F.javaCommand(sword, [sharp], version, "@p", 1);
+    assert.match(tagged, /[}\]]$/u);
+    assert.equal(F.javaCommand(sword, [sharp], version, "@p", 2), tagged + " 2");
+  }
+  assert.equal(F.javaCommand(sword, [], "1.12.2", "@p", 1), "/give @p minecraft:diamond_sword");
+  assert.equal(F.javaCommand(sword, [], "1.12.2", "@p", 3), "/give @p minecraft:diamond_sword 3 0");
+  assert.equal(F.countSuffix(1), "");
+  assert.equal(F.countSuffix(2), " 2");
+});

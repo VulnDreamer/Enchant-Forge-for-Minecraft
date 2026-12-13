@@ -96,6 +96,8 @@
                 <label for="version">具体版本</label
                 ><select class="select" id="version"></select>
                 <p class="hint" id="syntaxHint"></p>
+                <button type="button" class="btn small" id="confirmVersion" aria-describedby="versionStatus">确认游戏版本</button>
+                <p class="hint" id="versionStatus" role="status"></p>
               </div>
               <div class="field">
                 <label for="kind">装备类型</label
@@ -242,6 +244,15 @@
                 </div>
               </div>
               <div class="body">
+                <div class="field">
+                  <label for="outputMode">输出模式</label>
+                  <select class="select" id="outputMode">
+                    <option value="chat">聊天框（含 /）</option>
+                    <option value="block">命令方块（不含 /）</option>
+                    <option value="function">MCFUNCTION（每行一条，不含 /）</option>
+                  </select>
+                  <p class="hint" id="outputMetrics" role="status"></p>
+                </div>
                 <div id="output" class="outlist" aria-live="polite"></div>
                 <p class="hint" id="outputHint"></p>
               </div>
@@ -268,6 +279,8 @@
                 <label for="buffVersion">具体版本</label
                 ><select id="buffVersion" class="select"></select>
                 <p class="hint" id="buffSyntax"></p>
+                <button type="button" class="btn small" id="buffConfirmVersion" aria-describedby="buffVersionStatus">确认游戏版本</button>
+                <p class="hint" id="buffVersionStatus" role="status"></p>
               </div>
               <div class="field">
                 <label for="buffTarget">目标玩家</label
@@ -402,6 +415,15 @@
                   <button class="btn primary" id="buffCopy">复制全部</button
                   ><button class="btn" id="buffTxt">TXT</button
                   ><button class="btn" id="buffFn">MCFUNCTION</button>
+                </div>
+                <div class="field">
+                  <label for="buffOutputMode">输出模式</label>
+                  <select class="select" id="buffOutputMode">
+                    <option value="chat">聊天框（含 /）</option>
+                    <option value="block">命令方块（不含 /）</option>
+                    <option value="function">MCFUNCTION（每行一条，不含 /）</option>
+                  </select>
+                  <p class="hint" id="buffOutputMetrics" role="status"></p>
                 </div>
                 <div class="buff-out" id="buffOutput"></div>
                 <p class="hint">
