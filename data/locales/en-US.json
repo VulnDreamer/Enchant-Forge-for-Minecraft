@@ -288,5 +288,17 @@
   "超原版等级可能导致严重卡顿、异常移动或大量掉落。请先备份世界。": "Above-vanilla levels can cause severe lag, abnormal movement or excessive drops. Back up your world first.",
   "启用自定义名称颜色": "Enable name color",
   "名称颜色（Java 1.16+）": "Name color (Java 1.16+)",
-  "可用 {item} 插入英文装备名。支持 Java 版。": "Use {item} to insert the English equipment name. Java only."
+  "可用 {item} 插入英文装备名。支持 Java 版。": "Use {item} to insert the English equipment name. Java only.",
+  "确认游戏版本": "Confirm game version",
+  "请核对游戏内的实际版本并确认，之后才会生成指令。": "Check the exact version shown in your game and confirm it to generate commands.",
+  "已确认：{edition} {version}": "Confirmed: {edition} {version}",
+  "输出模式": "Output mode",
+  "聊天框（含 /）": "Chat (with /)",
+  "命令方块（不含 /）": "Command block (no /)",
+  "MCFUNCTION（每行一条，不含 /）": "MCFUNCTION (one per line, no /)",
+  "最长一行：{length} 字符（{count} 条指令）。": "Longest line: {length} characters ({count} commands).",
+  "超过 Java 1.20.1 聊天框的 256 字符限制（含 /）；请使用命令方块或函数。": "Over the Java 1.20.1 chat limit of 256 characters (including /); use a command block or function.",
+  "超过 256 字符；聊天框限制因版本、客户端和模组而异。建议用命令方块或函数，不要裁切。": "Over 256 characters. Chat limits vary by version, client and mods; use a command block or function instead of cutting the command.",
+  "命令方块每个只运行一行。多行指令请分开放置或使用函数。": "Use one line per command block. Put multiple commands in separate blocks or use a function.",
+  "开启作弊或确保拥有指令权限。聊天框每次只粘贴一行；函数须放入与版本匹配的数据包内。": "Enable cheats or use an authorized account. Paste one line at a time into chat; put functions in a version-compatible pack."
 }
