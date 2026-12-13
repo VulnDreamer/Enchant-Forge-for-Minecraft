@@ -9,7 +9,7 @@ A lightweight, offline, cross-version Minecraft enchantment and status effect co
 
 **Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.**
 
-[Open online](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [Download offline HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/download/v1.2.1/minecraft_enchantment_forge.html) · [Release notes](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.1)
+[Open online](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/) · [Download offline HTML](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/latest/download/minecraft_enchantment_forge.html) · [Release notes](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/latest)
 
 ## Quick start
 

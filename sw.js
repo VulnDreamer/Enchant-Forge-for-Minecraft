@@ -1,6 +1,6 @@
 "use strict";
 const PREFIX = "enchant-forge:" + self.registration.scope + ":";
-const CURRENT = PREFIX + "a1ea2bd6cc2ccba0";
+const CURRENT = PREFIX + "b4d38b56d55347e2";
 const staticPaths = [
   "./",
   "./index.html",
