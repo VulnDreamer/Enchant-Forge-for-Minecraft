@@ -1,0 +1,13 @@
+{
+  "name": "minecraft-enchant-forge",
+  "version": "1.2.0",
+  "description": "A lightweight, offline, cross-version Minecraft enchantment and status effect command generator for Java and Bedrock Editions.",
+  "private": true,
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node scripts/build-offline.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs"
+  }
+}

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Enchant Forge · White Dragon Lab</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#002FA7" />
+    <meta
+      name="description"
+      content="Offline Minecraft enchantment and status effect command generator by White Dragon Lab."
+    />
+    <link rel="icon" href="./assets/icons/forge.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/themes.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20 3 19 9 9 19l-4-4L15 4zM3 13l8 8M4 20l-2 2M16 3l5-1-1 5"
+              /></svg></span
+          ><span>ENCHANT FORGE</span>
+        </div>
+        <div class="topright">
+          <span class="pill"><span class="dot"></span>本地运行 · OFFLINE</span
+          ><button
+            class="btn small ghost"
+            id="language"
+            type="button"
+            data-no-i18n
+            aria-label="Switch language / 切换语言"
+          >
+            简体中文</button
+          ><button class="btn small ghost" id="theme" aria-label="切换主题">
+            ☼ 切换主题
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">WHITE DRAGON LAB / COMMAND WORKBENCH</div>
+          <h1>附魔指令工坊</h1>
+          <p>从全附魔神兵到个人状态效果。选择版本，配置指令，离线生成。</p>
+        </div>
+        <div class="hero-stat">
+          <div class="stat">
+            <b id="capStat">255</b><span>指令等级上限</span>
+          </div>
+          <div class="stat">
+            <b id="countStat">—</b><span>输出附魔 / 并集</span>
+          </div>
+          <div class="stat"><b id="itemStat">1</b><span>生成装备数</span></div>
+        </div>
+      </section>
+      <nav class="forge-tabs" aria-label="工坊模块">
+        <button class="btn active" id="tabEnchant" aria-pressed="true">
+          01 / 装备附魔</button
+        ><button class="btn" id="tabBuff" aria-pressed="false">
+          02 / 个人 Buff · 状态效果
+        </button>
+      </nav>
+      <div id="enchantView">
+        <div class="layout">
+          <aside class="card">
+            <div class="cardhead">
+              <h2><span class="index">01</span>装备与版本</h2>
+              <button class="btn small ghost" id="reset">重置</button>
+            </div>
+            <div class="body">
+              <div class="field">
+                <label>游戏版本</label>
+                <div class="seg" id="edition">
+                  <button type="button" data-value="java" class="active">
+                    Java 版</button
+                  ><button type="button" data-value="bedrock">基岩版</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="version">具体版本</label
+                ><select class="select" id="version"></select>
+                <p class="hint" id="syntaxHint"></p>
+              </div>
+              <div class="field">
+                <label for="kind">装备类型</label
+                ><select class="select" id="kind"></select>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="material">材质</label
+                  ><select class="select" id="material"></select>
+                </div>
+                <div class="field">
+                  <label for="amount">数量 / 每件</label
+                  ><input
+                    type="number"
+                    id="amount"
+                    min="1"
+                    max="64"
+                    value="1"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="target">目标玩家</label
+                ><input
+                  type="text"
+                  id="target"
+                  value="@p"
+                  placeholder="@p / @s / 玩家名"
+                />
+                <p class="hint">支持简单选择器与玩家名；基岩版默认 @s。</p>
+              </div>
+              <div class="field">
+                <label for="gearPreset">装备预设</label
+                ><select class="select" id="gearPreset"></select>
+              </div>
+              <label class="switch"
+                >实验性互斥组合<input type="checkbox" id="conflicts"
+              /></label>
+              <hr class="sep" />
+              <div class="field">
+                <label>附魔模式</label>
+                <div class="seg" id="mode">
+                  <button type="button" data-value="all" class="active">
+                    全附魔</button
+                  ><button type="button" data-value="applicable">
+                    适用附魔</button
+                  ><button type="button" data-value="custom">自定义</button>
+                </div>
+                <p class="hint" id="modeHint"></p>
+              </div>
+              <div class="field">
+                <label for="level">等级策略</label
+                ><select class="select" id="level">
+                  <option value="cap">当前版本极限</option>
+                  <option value="255">255 级</option>
+                  <option value="32767">32767 级</option>
+                  <option value="normal">原版最高等级</option>
+                  <option value="custom">自定义统一等级</option></select
+                ><input
+                  type="number"
+                  id="customLevel"
+                  value="100"
+                  min="1"
+                  max="255"
+                  class="hidden"
+                  style="margin-top: 8px"
+                />
+                <p class="hint" id="levelHint"></p>
+              </div>
+              <label class="switch"
+                >允许绑定诅咒<input type="checkbox" id="binding" /></label
+              ><label class="switch"
+                >允许消失诅咒<input type="checkbox" id="vanishing" /></label
+              ><label class="switch"
+                >无限耐久（Unbreakable）<input
+                  type="checkbox"
+                  id="unbreakable"
+                  checked
+              /></label>
+              <div class="field" style="margin-top: 16px">
+                <label for="name">自定义名称（可留空）</label
+                ><input
+                  type="text"
+                  id="name"
+                  maxlength="80"
+                  placeholder="例如：白龙 · 星谕裁决"
+                />
+                <p class="hint">可用 {item} 插入英文装备名。支持 Java 版。</p>
+              </div>
+              <label class="switch"
+                >启用自定义名称颜色<input type="checkbox" id="colored" checked
+              /></label>
+              <div class="field">
+                <label for="nameColor">名称颜色（Java 1.16+）</label
+                ><input id="nameColor" type="color" value="#002fa7" />
+              </div>
+            </div>
+          </aside>
+          <section class="right">
+            <div class="banner" id="notice" aria-live="polite"></div>
+            <section class="card">
+              <div class="cardhead">
+                <h2>
+                  <span class="index">02</span>附魔配置
+                  <span class="count" id="enchCount"></span>
+                </h2>
+                <span class="status" id="modeTag"></span>
+              </div>
+              <div class="body">
+                <div class="toolbar" style="margin-bottom: 12px">
+                  <input
+                    id="search"
+                    type="search"
+                    placeholder="搜索中文 / 英文 ID"
+                    aria-label="搜索附魔"
+                  /><select
+                    class="select"
+                    id="filter"
+                    style="width: auto; max-width: 145px"
+                    aria-label="筛选类别"
+                  >
+                    <option value="all">所有类别</option>
+                    <option value="weapon">武器</option>
+                    <option value="armor">防具</option>
+                    <option value="tool">工具</option>
+                    <option value="range">远程</option>
+                    <option value="general">通用</option>
+                    <option value="curse">诅咒</option></select
+                  ><button class="btn small" id="selectAll">全选</button
+                  ><button class="btn small ghost" id="clearAll">清空</button>
+                </div>
+                <div class="ench-grid" id="enchGrid"></div>
+                <p class="hint" id="enchHint"></p>
+              </div>
+            </section>
+            <section class="card">
+              <div class="cardhead">
+                <h2><span class="index">03</span>指令输出</h2>
+                <div class="toolbar">
+                  <button class="btn small ghost" id="saveTxt">TXT</button
+                  ><button class="btn small ghost" id="saveFunction">
+                    MCFUNCTION</button
+                  ><button class="btn primary" id="copyAll">复制全部</button>
+                </div>
+              </div>
+              <div class="body">
+                <div id="output" class="outlist" aria-live="polite"></div>
+                <p class="hint" id="outputHint"></p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+      <section id="buffView" hidden>
+        <div class="layout">
+          <aside class="card">
+            <div class="cardhead">
+              <h2><span class="index">01</span>状态效果配置</h2>
+              <button class="btn small ghost" id="buffReset">重置</button>
+            </div>
+            <div class="body">
+              <div class="field">
+                <label>游戏版本</label>
+                <div class="seg" id="buffEdition">
+                  <button data-value="java" class="active">Java 版</button
+                  ><button data-value="bedrock">基岩版</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="buffVersion">具体版本</label
+                ><select id="buffVersion" class="select"></select>
+                <p class="hint" id="buffSyntax"></p>
+              </div>
+              <div class="field">
+                <label for="buffTarget">目标玩家</label
+                ><input id="buffTarget" type="text" value="@s" />
+                <p class="hint">聊天栏 @s 是自己；命令方块使用 @p 或玩家名。</p>
+              </div>
+              <hr class="sep" />
+              <div class="field">
+                <label for="buffLevel">统一等级策略</label
+                ><select class="select" id="buffLevel">
+                  <option value="practical">实用等级（每项独立）</option>
+                  <option value="1">I / 1 级</option>
+                  <option value="5">V / 5 级</option>
+                  <option value="255">255 级（参数 254）</option>
+                  <option value="256">256 级（参数 255）</option>
+                  <option value="custom">自定义统一等级</option></select
+                ><input
+                  id="buffCustomLevel"
+                  type="number"
+                  min="1"
+                  max="256"
+                  value="10"
+                  style="margin-top: 8px"
+                  hidden
+                />
+                <p class="hint">
+                  游戏显示等级 = amplifier + 1。状态效果不能达到 32767 级。
+                </p>
+              </div>
+              <div class="field">
+                <label for="buffDuration">持续时间</label
+                ><select class="select" id="buffDuration">
+                  <option value="infinite">无限时长（支持时）</option>
+                  <option value="30">30 秒</option>
+                  <option value="600">10 分钟</option>
+                  <option value="3600">1 小时</option>
+                  <option value="86400">24 小时</option>
+                  <option value="1000000">100 万秒</option>
+                  <option value="custom">自定义秒数</option></select
+                ><input
+                  id="buffSeconds"
+                  type="number"
+                  min="1"
+                  max="1000000"
+                  value="120"
+                  style="margin-top: 8px"
+                  hidden
+                />
+                <p class="hint" id="buffDurationHint"></p>
+              </div>
+              <label class="switch"
+                >隐藏粒子<input type="checkbox" id="buffHide" checked
+              /></label>
+              <div class="field">
+                <label>指令操作</label>
+                <div class="seg" id="buffAction">
+                  <button data-value="give" class="active">给予</button
+                  ><button data-value="clear">清除所选</button
+                  ><button data-value="clearall">全部清除</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <section class="right">
+            <div class="banner" id="buffNotice" aria-live="polite"></div>
+            <section class="card">
+              <div class="cardhead">
+                <h2>
+                  <span class="index">02</span>状态效果库
+                  <span class="buff-counter" id="buffCount"></span>
+                </h2>
+                <span class="status">BUFF / DEBUFF</span>
+              </div>
+              <div class="body">
+                <div class="buff-presets">
+                  <button class="btn small primary" data-preset="god">
+                    实用神力</button
+                  ><button class="btn small" data-preset="positive">
+                    全部正面</button
+                  ><button class="btn small" data-preset="negative">
+                    全部负面</button
+                  ><button class="btn small" data-preset="neutral">
+                    全部中性</button
+                  ><button class="btn small" data-preset="all">全部效果</button
+                  ><button class="btn small ghost" data-preset="none">
+                    取消全选</button
+                  ><button class="btn small" data-preset="survival">
+                    生存辅助</button
+                  ><button class="btn small" data-preset="pvp">PVP 战斗</button
+                  ><button class="btn small" data-preset="mining">
+                    高效采矿</button
+                  ><button class="btn small" data-preset="diving">
+                    水下探索</button
+                  ><button class="btn small" data-preset="parkour">
+                    跑酷辅助</button
+                  ><button class="btn small" data-preset="prank">
+                    恶作剧模式</button
+                  ><button class="btn small" data-preset="clear">
+                    状态效果清除
+                  </button>
+                </div>
+                <div class="two">
+                  <input
+                    id="buffSearch"
+                    type="search"
+                    placeholder="搜索状态效果 / ID"
+                    aria-label="搜索状态效果"
+                  /><select
+                    class="select"
+                    id="buffFilter"
+                    aria-label="状态效果类别"
+                  >
+                    <option value="all">全部分类</option>
+                    <option value="pos">正面 Buff</option>
+                    <option value="neg">负面 Debuff</option>
+                    <option value="neu">中性效果</option>
+                  </select>
+                </div>
+                <div id="buffCatalog"></div>
+                <p class="hint">
+                  可单独修改任意效果的等级；瞬间治疗、瞬间伤害默认输出一次短时指令。极端等级可能导致控制困难、伤害异常或性能问题。
+                </p>
+              </div>
+            </section>
+            <section class="card">
+              <div class="cardhead">
+                <h2><span class="index">03</span>状态效果指令</h2>
+                <span class="buff-counter" id="buffOutCount"></span>
+              </div>
+              <div class="body">
+                <div class="buff-action" style="margin-bottom: 12px">
+                  <button class="btn primary" id="buffCopy">复制全部</button
+                  ><button class="btn" id="buffTxt">TXT</button
+                  ><button class="btn" id="buffFn">MCFUNCTION</button>
+                </div>
+                <div class="buff-out" id="buffOutput"></div>
+                <p class="hint">
+                  批量指令请逐行执行，或导入对应版本的函数文件。旧版 Java
+                  1.8–1.11 不支持函数文件。
+                </p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+      <p class="legal" lang="en">
+        Not an official Minecraft product. Not approved by or associated with
+        Mojang or Microsoft.
+      </p>
+      <footer class="footer">
+        <details>
+          <summary>版本依据、使用说明与限制</summary>
+          <p>
+            开启作弊并拥有指令权限。指令可写入的数值不等于实际效果。先用原版等级，在备份世界测试。
+          </p>
+          <p>
+            <a
+              href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-5"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Java 1.20.5</a
+            >
+            ·
+            <a
+              href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-5"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Java 1.21.5</a
+            >
+            ·
+            <a
+              href="https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/enchant"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Bedrock /enchant</a
+            >
+            ·
+            <a
+              href="https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/effect"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Bedrock /effect</a
+            >
+          </p>
+        </details>
+        <span>WHITE DRAGON LAB / v1.2.0</span>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <!-- FORGE_SCRIPTS -->
+    <script defer src="./assets/js/data.js"></script>
+    <script defer src="./assets/js/version-manager.js"></script>
+    <script defer src="./assets/js/command-generator.js"></script>
+    <script defer src="./assets/js/i18n.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+    <script defer src="./assets/js/install.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Enchant Forge",
+  "short_name": "Enchant Forge",
+  "description": "Offline enchantment and status-effect command generator for Minecraft Java and Bedrock.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e16",
+  "theme_color": "#002FA7",
+  "lang": "en-US",
+  "icons": [
+    {"src":"./assets/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./assets/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
