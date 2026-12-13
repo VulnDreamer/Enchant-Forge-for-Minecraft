@@ -1,0 +1,15 @@
+name: Version or command issue
+description: Report a command that does not behave as expected
+body:
+  - type: input
+    attributes:
+      label: Edition and exact game version
+      placeholder: Java 1.21.5 or Bedrock 1.21.130
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Command, expected result and actual result
+      description: Remove private information and explain how it was checked.
+    validations:
+      required: true
