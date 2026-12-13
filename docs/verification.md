@@ -1,15 +1,15 @@
 # Verification status
 
-This is the staged v1.2.0 release candidate. No public publication or game-world test is implied by local checks.
+This report summarizes v1.2.0, tagged at `e9b8b0bca2a49b4942ff6e21564b7d6ac29b881c`. Browser and parser checks do not establish in-game behavior.
 
 | Level | Status |
 | --- | --- |
 | Node unit tests | **10 passed.** Four command formats, version limits, edition and introduction filters, conflicts, effects, escaping, export, catalogs, and reproducible offline build. |
 | DOM integration | **Passed** using an isolated jsdom 27 development install. The built standalone HTML ran both editors, all four Java syntax paths, armor batch, curses, invalid targets, literal name output, and English/Chinese/theme switching. This is DOM emulation; it does not validate layout, actual downloads, clipboard APIs or service workers. |
-| Chromium | **Pending.** The automation harness exists. Local Chromium was blocked at process startup by the environment's socket restriction; the cloud browser could not access the local HTTP port. A deployment runner still needs to run the test and collect desktop/mobile screenshots. |
+| Chromium | **Passed** in [release CI](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/actions/runs/49096656455), including real browser interactions, both color modes, viewport checks, downloads, standalone `file://` and service-worker offline behavior. See the [desktop and mobile screenshots](screenshots/). |
 | Minecraft Java engine | Representative cases passed in the original engine parsers/helpers without a loaded world. See [engine verification](engine-verification.md). |
 | Game world/client | **Not run.** No actual world commands, Bedrock gameplay or observed effects are claimed. |
-| GitHub Actions, Pages, Release | **Not run.** Publishing access unavailable for the staged commit. |
+| GitHub Actions, Pages, Release | **Passed.** [Pages deployment](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/actions/runs/49096605370), [online workbench](https://vulndreamer.github.io/Enchant-Forge-for-Minecraft/), and [Release](https://github.com/VulnDreamer/Enchant-Forge-for-Minecraft/releases/tag/v1.2.0) verified. The downloaded standalone HTML SHA-256 matches the build: `959f950b22805cdff21074140688b50b778edcfa77abe4c8dbed7d2e410481b1`. |
 
 Independent engine validation: 20 item-parser cases across Java 1.20.5 and 1.21.5; 15 full-command parser cases in Java 26.4; additional official engine reports and a legacy clamping probe in 1.17 and 1.17.1. Bedrock evidence is documentary only.
 
