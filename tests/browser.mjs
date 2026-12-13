@@ -151,7 +151,21 @@ try {
     js(
       "Array.from(document.querySelectorAll('#output pre'),e=>e.textContent).join('\\n')",
     );
-  const effect = () => js("document.querySelector('#buffOutput').textContent");
+  const effect = () =>
+    js("Array.from(document.querySelectorAll('#buffOutput code'),e=>e.textContent).join('\\n')");
+  const download = async (extension, id, wanted) => {
+    await Promise.all((await readdir(downloads)).map(f=>rm(join(downloads, f))));
+    await click(id);
+    const name = await poll(async () => (await readdir(downloads)).find(f=>f.endsWith(extension)), id);
+    const actual = await readFile(join(downloads, name), "utf8");
+    assert.equal(extension === ".mcfunction" ? actual.replace(/\r?\n$/, "") : actual, wanted, id);
+  };
+  const copy = async (id, wanted) => {
+    // Instrument the OS clipboard boundary to compare exact UI payload.
+    await js("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText(s){globalThis.clipboardProbe=s;return Promise.resolve()}}});globalThis.clipboardProbe=null");
+    await click(id);
+    assert.equal(await js("globalThis.clipboardProbe"), wanted, id);
+  };
   const clickSelector = (s) =>
     js(`document.querySelector(${JSON.stringify(s)}).click()`);
   const dimensions = (width, height, mobile = false) =>
@@ -162,7 +176,7 @@ try {
       mobile,
     });
   const ready =
-    "document.readyState==='complete'&&!!document.querySelector('#output pre')";
+    "document.readyState==='complete'&&document.getElementById('version')?.options.length>0";
   const layout = async () =>
     assert.equal(
       await js("document.documentElement.scrollWidth<=innerWidth+1"),
@@ -208,7 +222,11 @@ try {
     await js("document.querySelector('h1').textContent"),
     "Enchant Forge",
   );
+  assert.equal(await preview(), "", "fresh page requires version confirmation");
+  for (const id of ["copyAll", "saveTxt", "saveFunction"]) assert.equal(await js(el(id)+".disabled"), true);
+  await click("confirmVersion");
   const initial = await preview();
+  assert.match(initial, /^\/give /);
   for (const [version, regex] of [
     ["1.12.2", /\{ench:\[/],
     ["1.20.4", /Enchantments:\[/],
@@ -216,6 +234,8 @@ try {
     ["1.21.5", /enchantments=\{"minecraft:/],
   ]) {
     await select("version", version);
+    assert.equal(await preview(), "", "changed Java version must not render commands until confirmed");
+    await click("confirmVersion");
     assert.match(await preview(), regex, version);
   }
   await select("gearPreset", "survival");
@@ -235,19 +255,34 @@ try {
   assert.equal(await preview(), "");
   await set("target", "@p");
   await set("name", "");
-  await click("saveTxt");
-  const txt = await poll(
-    async () => (await readdir(downloads)).find((f) => f.endsWith(".txt")),
-    "TXT",
-  );
-  assert.match(await readFile(join(downloads, txt), "utf8"), /^\/give /);
-  await click("saveFunction");
-  const fn = await poll(
-    async () =>
-      (await readdir(downloads)).find((f) => f.endsWith(".mcfunction")),
-    "MCFUNCTION",
-  );
-  assert.match(await readFile(join(downloads, fn), "utf8"), /^give /);
+  await select("version", "1.20.1");
+  assert.equal(await preview(), "");
+  await click("confirmVersion");
+  await select("kind", "sword");
+  await clickSelector('#mode [data-value="all"]');
+  await select("outputMode", "chat");
+  const chat = await preview();
+  assert.match(chat, /^\/give /);
+  assert.ok(chat.split("\n").some(line=>line.length>256));
+  const metrics = await js(el("outputMetrics")+".textContent");
+  assert.match(metrics, /char/i);
+  assert.match(metrics, /256/);
+  assert.ok(metrics.includes(String(Math.max(...chat.split("\n").map(x => x.length)))));
+  await copy("copyAll", chat);
+  await download(".txt", "saveTxt", chat);
+  const slashless = chat.split("\n").map(line=>line.replace(/^\//,"")).join("\n");
+  await select("outputMode", "block");
+  assert.equal(await preview(), slashless);
+  assert.equal(await js(el("outputMetrics")+".classList.contains('warntext')"), false);
+  await copy("copyAll", slashless);
+  await download(".txt", "saveTxt", slashless);
+  await select("outputMode", "function");
+  assert.equal(await preview(), slashless);
+  await copy("copyAll", slashless);
+  await download(".txt", "saveTxt", slashless);
+  await download(".mcfunction", "saveFunction", slashless);
+  await select("outputMode", "chat");
+  await download(".mcfunction", "saveFunction", slashless);
   const before = await preview();
   await click("language");
   assert.equal(await js("document.documentElement.lang"), "zh-CN");
@@ -261,18 +296,49 @@ try {
   await reload(
     "document.documentElement.lang==='zh-CN'&&document.body.classList.contains('light')",
   );
+  assert.equal(await js(el("version")+".value"), "1.20.1");
+  const persisted = await preview();
+  assert.match(persisted, /Enchantments:\[/);
   await click("language");
   await click("theme");
   await shot("desktop");
   await click("tabBuff");
+  await select("buffVersion", "1.20.1");
+  assert.match(await effect(), /\/effect give/, "same version confirmation is shared across panels");
+  await select("buffVersion", "1.19.4");
+  assert.equal(await effect(), "", "another effects version must be confirmed");
+  await click("buffConfirmVersion");
+  assert.match(await effect(), /\/effect give/);
   await clickSelector('#buffEdition [data-value="bedrock"]');
+  assert.equal(await effect(), "", "new edition requires confirmation");
+  await click("buffConfirmVersion");
   await clickSelector('#buffAction [data-value="clearall"]');
   assert.match(await effect(), /\/effect \S+ clear/);
   await clickSelector('#buffAction [data-value="give"]');
   await select("buffVersion", "1.21.0");
+  assert.equal(await effect(), "");
+  await click("buffConfirmVersion");
+  assert.match(await effect(), /1000000/);
   assert.doesNotMatch(await effect(), /\binfinite\b/);
   await select("buffVersion", "1.21.40");
+  await click("buffConfirmVersion");
   assert.match(await effect(), /\binfinite\b/);
+  assert.match(await js(el("buffOutputMetrics")+".textContent"), /char/i);
+  await select("buffOutputMode", "chat");
+  const buffChat = await effect();
+  assert.match(buffChat, /^\/effect /);
+  assert.ok((await js(el("buffOutputMetrics")+".textContent")).includes(String(Math.max(...buffChat.split("\n").map(x => x.length)))));
+  const buffBare = buffChat.split("\n").map(line=>line.replace(/^\//,"")).join("\n");
+  await copy("buffCopy", buffChat);
+  await download(".txt", "buffTxt", buffChat);
+  for (const mode of ["block", "function"]) {
+    await select("buffOutputMode", mode);
+    assert.equal(await effect(), buffBare);
+    await copy("buffCopy", buffBare);
+    await download(".txt", "buffTxt", buffBare);
+  }
+  await select("buffOutputMode", "chat");
+  await download(".mcfunction", "buffFn", buffBare);
   await dimensions(390, 844, true);
   await layout();
   await shot("mobile");
@@ -287,18 +353,30 @@ try {
     uploadThroughput: 0,
   });
   await reload("!!navigator.serviceWorker.controller");
-  assert.equal(await preview(), initial);
+  assert.equal(await js(el("version")+".value"), "1.21.40");
+  assert.match(await preview(), /^\/give @s /);
+  await click("tabBuff");
+  assert.equal(await js(el("buffVersion")+".value"), "1.21.40");
+  assert.match(await effect(), /\binfinite\b/);
+  await click("tabEnchant");
+  await clickSelector('#edition [data-value="java"]');
+  assert.equal(await js(el("version")+".value"), "1.19.4");
+  await select("version", "1.20.1");
+  assert.equal(await preview(), persisted);
   await nav(
     pathToFileURL(join(root, "dist", "minecraft_enchantment_forge.html")).href,
   );
   await layout();
+  assert.equal(await preview(), "");
+  await click("confirmVersion");
   assert.equal(await preview(), initial);
   await click("tabBuff");
+  assert.match(await effect(), /\/effect give /);
   await clickSelector('#buffAction [data-value="clearall"]');
   assert.match(await effect(), /\/effect clear /);
   assert.deepEqual(errors, []);
   console.log(
-    "Chrome passed: subpath, four Java formats, armor, presets, independent curses, literal input, target rejection, TXT/MCFUNCTION, bilingual and theme persistence, Bedrock status effects, desktop/mobile layout, real offline PWA reload and file:// parity.",
+    "Chrome passed: subpath, four Java formats, armor, presets, independent curses, literal input, target rejection, format/clipboard/TXT/MCFUNCTION parity, chat metrics, version confirmation persistence, bilingual and theme persistence, Bedrock status effects, desktop/mobile layout, real offline PWA reload and file:// parity.",
   );
 } catch (e) {
   console.error(stderr.slice(-1600));
