@@ -1,0 +1,137 @@
+/* White Dragon Lab palette. Tints support contrast, not decoration. */
+:root {
+  --blue: #002fa7;
+  --bg: #0b0e16;
+  --panel: #111725;
+  --panel2: #182238;
+  --line: #303c55;
+  --ink: #fff;
+  --muted: #b6c2db;
+  --accent: #bbccff;
+  --shadow: none;
+}
+body {
+  background: var(--bg);
+  min-width: 0;
+}
+body.light {
+  --bg: #f5f7fc;
+  --panel: #fff;
+  --panel2: #edf1fb;
+  --line: #c9d3e8;
+  --ink: #11182a;
+  --muted: #43526d;
+  --accent: #002fa7;
+  background: var(--bg);
+}
+.top,
+.light .top {
+  background: var(--panel);
+  backdrop-filter: none;
+}
+.brand {
+  min-width: 0;
+}
+.mark {
+  box-shadow: none;
+}
+.hero h1 {
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+.eyebrow {
+  color: var(--accent);
+}
+.out pre,
+.buff-command code {
+  overflow: auto;
+  max-width: 100%;
+  white-space: pre;
+  tab-size: 2;
+}
+.out pre {
+  max-height: 15rem;
+}
+section,
+aside,
+article,
+.body,
+.right,
+.layout > * {
+  min-width: 0;
+}
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #6e92ff;
+  outline-offset: 3px;
+}
+.legal {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.pill {
+  white-space: nowrap;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 680px) {
+  .top .wrap {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding-block: 9px;
+    gap: 8px;
+  }
+  .topright {
+    gap: 5px;
+  }
+  .topright .pill {
+    display: none;
+  }
+  .brand {
+    font-size: 0.72rem;
+    letter-spacing: 0.075em;
+    gap: 7px;
+  }
+  .hero {
+    padding-top: 1.45rem;
+  }
+  .forge-tabs {
+    display: flex;
+    gap: 5px;
+  }
+  .forge-tabs .btn {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    font-size: 12px;
+  }
+  .cardhead {
+    flex-wrap: wrap;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+input[type="color"] {
+  width: 100%;
+  height: 2.25rem;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel2);
+}
