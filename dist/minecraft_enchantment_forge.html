@@ -162,6 +162,36 @@ a {
 .btn.ghost {
   background: transparent;
 }
+.clear-drops {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 1px solid var(--blue);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+}
+.clear-drops-text {
+  display: grid;
+  gap: 3px;
+  min-width: 220px;
+  flex: 1;
+}
+.clear-drops-text strong {
+  font-size: 15px;
+}
+.clear-drops code {
+  font: 700 15px/1.4 ui-monospace, monospace;
+  color: var(--accent);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
 .hero {
   padding: 36px 0 26px;
   display: flex;
@@ -1009,6 +1039,14 @@ input[type="color"] {
       </div>
     </header>
     <main class="wrap">
+      <section class="clear-drops" aria-label="清除所有掉落物">
+        <div class="clear-drops-text">
+          <strong>清除所有掉落物</strong>
+          <span class="hint" id="clearDropsHint">掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。</span>
+        </div>
+        <code id="clearDropsCommand">/kill @e[type=item]</code>
+        <button class="btn small primary" id="copyClearDrops" type="button">复制</button>
+      </section>
       <section class="hero">
         <div>
           <div class="eyebrow">WHITE DRAGON LAB / COMMAND WORKBENCH</div>
@@ -2821,7 +2859,9 @@ const FORGE_DATA = {
       "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。": "Over the vanilla Java {version} chat limit of {limit} characters (including /); use a command block or function.",
       "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。": "A command block has no executing entity, so @s will not select a player. Use @p or an explicit player name.",
       "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。": "In functions, @s depends on the executor. Run as a player or use @p or an explicit player name.",
-      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "Over the vanilla Java {version} chat limit of {limit} characters (including /); use a command block."
+      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "Over the vanilla Java {version} chat limit of {limit} characters (including /); use a command block.",
+      "清除所有掉落物": "Clear all dropped items",
+      "掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。": "For when dropped items pile up and lag the game. Removes item entities in loaded chunks only; inventories and containers are untouched. Make sure nothing you want to keep is on the ground first."
     },
     "zh-CN": {
       "本地运行 · OFFLINE": "本地运行 · OFFLINE",
@@ -3130,7 +3170,9 @@ const FORGE_DATA = {
       "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。": "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。",
       "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。": "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。",
       "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。": "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。",
-      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。"
+      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。",
+      "清除所有掉落物": "清除所有掉落物",
+      "掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。": "掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。"
     }
   }
 };
@@ -3506,6 +3548,16 @@ Object.assign(
         Boolean(hide)
       );
     }
+    // Clear dropped item entities. Java entity IDs were CamelCase before
+    // 1.11 (Item) and lowercase from 1.11 on (item; IDs became
+    // case-insensitive then). Bedrock uses lowercase item in every
+    // supported version. /kill gained a target argument in Java 1.8,
+    // the oldest supported Java version, so no supported version is
+    // left without a valid form.
+    function clearDropsCommand(ed, v) {
+      const type = ed === "java" && !ge(v, "1.11") ? "Item" : "item";
+      return "/kill @e[type=" + type + "]";
+    }
     function countSuffix(n) {
       return n === 1 ? "" : " " + n;
     }
@@ -3519,6 +3571,7 @@ Object.assign(
       clamp,
       javaCommand,
       effectCommand,
+      clearDropsCommand,
       cleanName,
       countSuffix,
       formatLines,
@@ -3617,6 +3670,7 @@ const {
   javaCommand,
   targetOK,
   effectCommand,
+  clearDropsCommand,
   ignoresConflicts,
   availableEnchant,
   exportLines,
@@ -3873,6 +3927,12 @@ function generate() {
 function selectedUnion() {
   return new Set(items().flatMap((i) => candidates(i.kind).map((e) => e.id)));
 }
+function renderClearDrops() {
+  const buff = !$("buffView").hidden;
+  const ed = buff ? bs.ed : state.ed;
+  const v = $(buff ? "buffVersion" : "version").value;
+  $("clearDropsCommand").textContent = clearDropsCommand(ed, v);
+}
 function sync() {
   let v = $("version").value,
     ed = state.ed,
@@ -3940,6 +4000,7 @@ function sync() {
   );
   renderEnch();
   renderOutput();
+  renderClearDrops();
 }
 function renderEnch() {
   const ed = state.ed,
@@ -4223,6 +4284,8 @@ $("confirmVersion").onclick = () => {
 };
 $("outputMode").onchange = renderOutput;
 $("copyAll").onclick = () => copy(state.outputText);
+$("copyClearDrops").onclick = () =>
+  copy($("clearDropsCommand").textContent);
 $("saveTxt").onclick = () =>
   save(state.outputText, "enchant-forge-" + $("version").value + ".txt");
 $("saveFunction").onclick = () => {
@@ -4394,6 +4457,7 @@ function bRenderCatalog() {
   }
 }
 function bRenderOutput() {
+  renderClearDrops();
   const v = $("buffVersion").value;
   const ok = renderConfirmation(bs.ed, v, "buffConfirmVersion", "buffVersionStatus");
   const canFunction = bs.ed === "bedrock" || ge(v, "1.12");

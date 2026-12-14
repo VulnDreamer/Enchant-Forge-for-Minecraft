@@ -1,6 +1,6 @@
 # Verification status
 
-## Current status (v1.2.3)
+## Current status (v1.2.4)
 
 - **Node unit tests: 14 passed** (`npm test`), including a code-point-safe custom-name truncation regression test. The reproducible-build test regenerates the standalone HTML, service worker and data bundle and asserts they match the committed artifacts.
 - **Chromium:** covered by the CI browser harness (`npm run test:browser`); see the v1.2.2 cross-version audit section below for the 89-entry generation sweep.

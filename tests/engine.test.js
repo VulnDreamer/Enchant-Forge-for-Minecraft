@@ -276,3 +276,13 @@ test("custom name truncation is code-point safe at the 256 boundary", () => {
   assert.doesNotMatch(command, /tail/);
   assert.doesNotMatch(command, /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u);
 });
+
+test("clear-drops command follows the entity ID case boundary", () => {
+  // Java entity IDs were CamelCase before 1.11, lowercase from 1.11 on.
+  for (const v of ["1.8", "1.8.9", "1.9.4", "1.10.2"])
+    assert.equal(F.clearDropsCommand("java", v), "/kill @e[type=Item]");
+  for (const v of ["1.11", "1.12.2", "1.13", "1.20.1", "1.21.5", "26.4"])
+    assert.equal(F.clearDropsCommand("java", v), "/kill @e[type=item]");
+  for (const v of ["1.20.0", "1.21.40", "26.70"])
+    assert.equal(F.clearDropsCommand("bedrock", v), "/kill @e[type=item]");
+});
