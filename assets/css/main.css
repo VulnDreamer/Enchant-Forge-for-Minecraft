@@ -147,6 +147,36 @@ a {
 .btn.ghost {
   background: transparent;
 }
+.clear-drops {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 1px solid var(--blue);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+}
+.clear-drops-text {
+  display: grid;
+  gap: 3px;
+  min-width: 220px;
+  flex: 1;
+}
+.clear-drops-text strong {
+  font-size: 15px;
+}
+.clear-drops code {
+  font: 700 15px/1.4 ui-monospace, monospace;
+  color: var(--accent);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
 .hero {
   padding: 36px 0 26px;
   display: flex;

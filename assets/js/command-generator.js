@@ -196,6 +196,16 @@ Object.assign(
         Boolean(hide)
       );
     }
+    // Clear dropped item entities. Java entity IDs were CamelCase before
+    // 1.11 (Item) and lowercase from 1.11 on (item; IDs became
+    // case-insensitive then). Bedrock uses lowercase item in every
+    // supported version. /kill gained a target argument in Java 1.8,
+    // the oldest supported Java version, so no supported version is
+    // left without a valid form.
+    function clearDropsCommand(ed, v) {
+      const type = ed === "java" && !ge(v, "1.11") ? "Item" : "item";
+      return "/kill @e[type=" + type + "]";
+    }
     function countSuffix(n) {
       return n === 1 ? "" : " " + n;
     }
@@ -209,6 +219,7 @@ Object.assign(
       clamp,
       javaCommand,
       effectCommand,
+      clearDropsCommand,
       cleanName,
       countSuffix,
       formatLines,

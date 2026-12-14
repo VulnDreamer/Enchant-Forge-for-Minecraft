@@ -53,6 +53,14 @@
       </div>
     </header>
     <main class="wrap">
+      <section class="clear-drops" aria-label="清除所有掉落物">
+        <div class="clear-drops-text">
+          <strong>清除所有掉落物</strong>
+          <span class="hint" id="clearDropsHint">掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。</span>
+        </div>
+        <code id="clearDropsCommand">/kill @e[type=item]</code>
+        <button class="btn small primary" id="copyClearDrops" type="button">复制</button>
+      </section>
       <section class="hero">
         <div>
           <div class="eyebrow">WHITE DRAGON LAB / COMMAND WORKBENCH</div>

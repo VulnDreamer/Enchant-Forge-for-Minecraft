@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.4 — 2026-12-14
+
+- Added a version-aware "clear all dropped items" command at the top of the page, with a copy button. The author was playing and too many dropped items were lagging the computer, so this update adds a one-click cleanup command: Java 1.8–1.10.2 uses `/kill @e[type=Item]`, Java 1.11+ and Bedrock use `/kill @e[type=item]`, following the currently selected edition and version.
+- 页面最顶部新增按版本生成的「清除所有掉落物」指令，带复制按钮。作者游玩时掉落物太多导致电脑卡顿，特此更新加入一键清除指令：Java 1.8–1.10.2 为 `/kill @e[type=Item]`，Java 1.11+ 与基岩版为 `/kill @e[type=item]`，跟随当前选择的版本实时更新。
+
 ## v1.2.3 — 2026-12-13
 
 - Service worker now activates updates immediately (`skipWaiting` + `clients.claim`), and the cache revision hash covers `manifest.json` and the PNG icons.

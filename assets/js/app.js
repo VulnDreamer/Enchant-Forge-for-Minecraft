@@ -19,6 +19,7 @@ const {
   javaCommand,
   targetOK,
   effectCommand,
+  clearDropsCommand,
   ignoresConflicts,
   availableEnchant,
   exportLines,
@@ -275,6 +276,12 @@ function generate() {
 function selectedUnion() {
   return new Set(items().flatMap((i) => candidates(i.kind).map((e) => e.id)));
 }
+function renderClearDrops() {
+  const buff = !$("buffView").hidden;
+  const ed = buff ? bs.ed : state.ed;
+  const v = $(buff ? "buffVersion" : "version").value;
+  $("clearDropsCommand").textContent = clearDropsCommand(ed, v);
+}
 function sync() {
   let v = $("version").value,
     ed = state.ed,
@@ -342,6 +349,7 @@ function sync() {
   );
   renderEnch();
   renderOutput();
+  renderClearDrops();
 }
 function renderEnch() {
   const ed = state.ed,
@@ -625,6 +633,8 @@ $("confirmVersion").onclick = () => {
 };
 $("outputMode").onchange = renderOutput;
 $("copyAll").onclick = () => copy(state.outputText);
+$("copyClearDrops").onclick = () =>
+  copy($("clearDropsCommand").textContent);
 $("saveTxt").onclick = () =>
   save(state.outputText, "enchant-forge-" + $("version").value + ".txt");
 $("saveFunction").onclick = () => {
@@ -796,6 +806,7 @@ function bRenderCatalog() {
   }
 }
 function bRenderOutput() {
+  renderClearDrops();
   const v = $("buffVersion").value;
   const ok = renderConfirmation(bs.ed, v, "buffConfirmVersion", "buffVersionStatus");
   const canFunction = bs.ed === "bedrock" || ge(v, "1.12");

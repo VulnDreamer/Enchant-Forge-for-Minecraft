@@ -1384,7 +1384,9 @@ const FORGE_DATA = {
       "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。": "Over the vanilla Java {version} chat limit of {limit} characters (including /); use a command block or function.",
       "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。": "A command block has no executing entity, so @s will not select a player. Use @p or an explicit player name.",
       "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。": "In functions, @s depends on the executor. Run as a player or use @p or an explicit player name.",
-      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "Over the vanilla Java {version} chat limit of {limit} characters (including /); use a command block."
+      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "Over the vanilla Java {version} chat limit of {limit} characters (including /); use a command block.",
+      "清除所有掉落物": "Clear all dropped items",
+      "掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。": "For when dropped items pile up and lag the game. Removes item entities in loaded chunks only; inventories and containers are untouched. Make sure nothing you want to keep is on the ground first."
     },
     "zh-CN": {
       "本地运行 · OFFLINE": "本地运行 · OFFLINE",
@@ -1693,7 +1695,9 @@ const FORGE_DATA = {
       "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。": "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块或函数。",
       "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。": "命令方块本身没有执行实体，@s 不会自动指向玩家。请改用 @p 或明确的玩家名。",
       "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。": "函数中的 @s 取决于执行者。请以玩家身份运行，或改用 @p 或明确的玩家名。",
-      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。"
+      "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。": "超过 Java {version} 原版聊天框的 {limit} 字符限制（含 /）；请使用命令方块。",
+      "清除所有掉落物": "清除所有掉落物",
+      "掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。": "掉落物太多卡顿时使用；只清除已加载区块内的掉落物实体，不影响背包与容器。执行前请确认地上没有要保留的物品。"
     }
   }
 };
