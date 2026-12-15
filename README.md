@@ -2,6 +2,8 @@
 
 # Enchant Forge
 
+![WhiteDragon](assets/whitedragon-cover.jpg)
+
 **For Minecraft: Java & Bedrock Editions · White Dragon Lab**  
 [简体中文](README_zh-CN.md)
 
